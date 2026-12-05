@@ -142,8 +142,8 @@
           Storage Access Framework provider: exposes HOME (filesDir) to other
           apps via content:// URIs through the system file picker. Guarded by
           MANAGE_DOCUMENTS (held only by DocumentsUI), so apps only receive URI
-          grants for what the user explicitly picks. .gemini (OAuth token,
-          chats), runtime/, web/ and logs/ are never exposed.
+          grants for what the user explicitly picks. Everything is editable
+          except the OAuth token file, which is never exposed.
         -->
         <provider
             android:name="com.agy.provider.AgyDocumentsProvider"
