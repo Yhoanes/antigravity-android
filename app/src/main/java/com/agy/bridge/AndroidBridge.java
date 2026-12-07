@@ -141,6 +141,19 @@ public final class AndroidBridge {
     }
 
     @JavascriptInterface
+    public void toggleNativeBrowser() {
+        final MainActivity act = MainActivity.activeActivity;
+        if (act != null) {
+            act.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    act.toggleNativeBrowser();
+                }
+            });
+        }
+    }
+
+    @JavascriptInterface
     public boolean isDesktopMode() {
         return ui.isDesktopMode();
     }

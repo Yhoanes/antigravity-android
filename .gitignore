@@ -48,3 +48,7 @@ tools/uber-apk-signer.jar
 # Scratch temporary work
 scratch/
 env/rust/agy-box/target/
+
+# Rust MCP browser server build artifacts
+modules/browser-mcp/target/
+app/src/main/assets/browser/

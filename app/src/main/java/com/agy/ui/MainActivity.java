@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.agy.bridge.AndroidBridge;
+import com.agy.browser.NativeBrowserController;
 import com.agy.core.CoreRuntimeState;
 import com.agy.core.CoreServiceLauncher;
 import com.agy.oauth.OAuthManager;
@@ -73,6 +74,7 @@ public class MainActivity extends Activity
     private AndroidBridge androidBridge;
     private WebViewHost webViewHost;
     private SplashController splash;
+    private NativeBrowserController nativeBrowser;
     private FrameLayout rootLayout;
 
     private boolean appLoaded = false;
@@ -160,6 +162,8 @@ public class MainActivity extends Activity
 
         rootLayout.addView(webViewHost.getWebView(), ViewParams.full());
 
+        nativeBrowser = new NativeBrowserController(this, themeManager, rootLayout, webViewHost.getWebView());
+
         splash = new SplashController(this, themeManager, rootLayout);
         splash.setRetryListener(this::retryCore);
         rootLayout.addView(splash.view(), ViewParams.full());
@@ -241,6 +245,12 @@ public class MainActivity extends Activity
     public void dismissSplash() {
         Log.i(TAG, "dismissSplash: fading out splashView (280ms)");
         splash.dismiss();
+    }
+
+    public void toggleNativeBrowser() {
+        if (nativeBrowser != null) {
+            nativeBrowser.toggle();
+        }
     }
 
     public boolean isDesktopMode() {
@@ -345,6 +355,10 @@ public class MainActivity extends Activity
         if (androidBridge != null) {
             androidBridge.setActivity(null);
         }
+        if (nativeBrowser != null) {
+            nativeBrowser.destroy();
+            nativeBrowser = null;
+        }
         WebView wv = getWebView();
         com.agy.update.AppUpdateManager.getInstance(this).detachWebView(wv);
         com.agy.backup.BackupManager.getInstance(this).detachWebView(wv);
@@ -394,6 +408,9 @@ public class MainActivity extends Activity
 
     @Override
     protected void onPause() {
+        if (nativeBrowser != null) {
+            nativeBrowser.setActivityPaused(true);
+        }
         super.onPause();
         if (webViewHost != null) {
             AppLifecycle.pauseTimers(webViewHost.getWebView());
@@ -427,6 +444,9 @@ public class MainActivity extends Activity
             startCoreService();
         } else {
             com.agy.core.CoreServerService.notifyPowerStateChanged();
+        }
+        if (nativeBrowser != null) {
+            nativeBrowser.setActivityPaused(false);
         }
         handler.removeCallbacks(pollServer);
         handler.post(pollServer);
@@ -488,6 +508,9 @@ public class MainActivity extends Activity
 
     private void refreshTheme() {
         ThemeRefresher.refresh(this, themeManager, rootLayout, splash, webViewHost);
+        if (themeManager != null && nativeBrowser != null) {
+            nativeBrowser.applyTheme(themeManager.isDark());
+        }
         if (webViewHost != null && webViewHost.getWebView() != null) {
             String resolved = themeManager != null ? themeManager.getTheme() : "light";
             webViewHost.getWebView().evaluateJavascript(
@@ -497,6 +520,9 @@ public class MainActivity extends Activity
 
     @Override
     public void onBackPressed() {
+        if (nativeBrowser != null && nativeBrowser.handleBack()) {
+            return;
+        }
         if (!BackNavigator.handle(webViewHost != null ? webViewHost.getWebView() : null)) {
             super.onBackPressed();
         }
