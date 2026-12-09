@@ -1,12 +1,12 @@
 {
   "core": {
     "path": "build/staging/language_server",
-    "sha256_final": "af415b081f03d92bcde8dbd362860da0a69e008b5aa2d8372a8da042fc12b630",
-    "sha256_initial": "646e2fd676d9e5d14e4df0491b0e612cb896bde5f7d7a5b3d5163167f2f7e4ba",
-    "size": 227562472,
+    "sha256_final": "8da5b78fecadcbf29361239e88a1407c211e27217479685a4a0a88730f15ddc5",
+    "sha256_initial": "12752824b47ad5ea9eb6e02b02b340805a0f8da017d500bd67e7fc591b58d527",
+    "size": 230577128,
     "version": "go1.28-20261102-RC01 cl/1012564305 +298f53e483 X:fieldtrack,boringcrypto,nogolistexportnewformat"
   },
-  "generated_at": "2026-12-05T04:15:30Z",
+  "generated_at": "2026-12-08T23:35:45Z",
   "groups": [
     {
       "changed": 6,
@@ -16,8 +16,8 @@
           "elf_base": "0x0",
           "functions": {
             "google3/third_party/golang/go_sys/unix/unix.Faccessat2": {
-              "entry": "0x6154f50",
-              "mov_offset": "0x6154fa8",
+              "entry": "0x62bfaa0",
+              "mov_offset": "0x62bfaf8",
               "new_count": 0,
               "old_count": 1,
               "present": true,
@@ -25,43 +25,43 @@
               "state": "patch"
             },
             "google3/third_party/golang/go_sys/unix/unix.PidfdOpen": {
-              "entry": "0x61551a0",
+              "entry": "0x62bfcf0",
               "new_count": 0,
               "old_count": 1,
               "patch_offsets": [
-                "0x61551b8",
-                "0x61551c4"
+                "0x62bfd08",
+                "0x62bfd14"
               ],
               "present": true,
               "size": 208,
               "state": "patch"
             },
             "internal/syscall/unix.CopyFileRange": {
-              "entry": "0x5ce7f90",
+              "entry": "0x5e51ab0",
               "new_count": 0,
               "old_count": 1,
               "patch_offsets": [
-                "0x5ce7fb8",
-                "0x5ce7fcc"
+                "0x5e51ad8",
+                "0x5e51aec"
               ],
               "present": true,
               "size": 160,
               "state": "patch"
             },
             "internal/syscall/unix.PidFDOpen": {
-              "entry": "0x5ce8300",
+              "entry": "0x5e51e20",
               "new_count": 0,
               "old_count": 1,
               "patch_offsets": [
-                "0x5ce8324"
+                "0x5e51e44"
               ],
               "present": true,
               "size": 128,
               "state": "patch"
             },
             "syscall.faccessat2": {
-              "entry": "0x5c95da0",
-              "mov_offset": "0x5c95e14",
+              "entry": "0x5dff220",
+              "mov_offset": "0x5dff294",
               "new_count": 0,
               "old_count": 1,
               "present": true,
@@ -69,8 +69,8 @@
               "state": "patch"
             },
             "syscall.fchmodat2": {
-              "entry": "0x5c96010",
-              "mov_offset": "0x5c96084",
+              "entry": "0x5dff490",
+              "mov_offset": "0x5dff504",
               "new_count": 0,
               "old_count": 1,
               "present": true,
@@ -81,24 +81,24 @@
           "is_primary": true,
           "kind": "go",
           "pclntab": {
-            "nfunc": 186577,
-            "offset": "0x17ac1e0",
-            "text_base": "0x5bed0c0"
+            "nfunc": 189569,
+            "offset": "0x17f3588",
+            "text_base": "0x5d560c0"
           },
-          "region_end": "0xb964bec",
+          "region_end": "0xbc43236",
           "text": {
-            "offset": "0x5bed000",
-            "size": "0x3759ed0"
+            "offset": "0x5d56000",
+            "size": "0x3857790"
           }
         },
         {
-          "elf_base": "0xb964bec",
+          "elf_base": "0xbc43236",
           "is_primary": false,
           "kind": "elf, no Go pclntab (skipped)",
-          "region_end": "0xd9053e8",
+          "region_end": "0xdbe53e8",
           "text": {
-            "offset": "0xbb80d8c",
-            "size": "0x2e4c80"
+            "offset": "0xbe62176",
+            "size": "0x2e6940"
           }
         }
       ],
@@ -117,28 +117,28 @@
       "group": "seccomp",
       "id": "seccomp",
       "messages": [
-        "go elf @0x0: .text@0x5bed000 rt_text@0x5bed0c0 pclntab@0x17ac1e0 nfunc=186577",
-        "syscall.faccessat2 @0x5c95e14: patched 439 -> 48",
-        "syscall.fchmodat2 @0x5c96084: patched 452 -> 53",
-        "google3/third_party/golang/go_sys/unix/unix.Faccessat2 @0x6154fa8: patched 439 -> 48",
-        "internal/syscall/unix.PidFDOpen @0x5ce8324: patched syscall 434 -> ENOSYS(38)",
-        "internal/syscall/unix.CopyFileRange @0x5ce7fb8,0x5ce7fcc: patched syscall 285 -> ENOSYS(38)",
-        "google3/third_party/golang/go_sys/unix/unix.PidfdOpen @0x61551b8,0x61551c4: patched syscall 434 -> ENOSYS(38)"
+        "go elf @0x0: .text@0x5d56000 rt_text@0x5d560c0 pclntab@0x17f3588 nfunc=189569",
+        "syscall.faccessat2 @0x5dff294: patched 439 -> 48",
+        "syscall.fchmodat2 @0x5dff504: patched 452 -> 53",
+        "google3/third_party/golang/go_sys/unix/unix.Faccessat2 @0x62bfaf8: patched 439 -> 48",
+        "internal/syscall/unix.PidFDOpen @0x5e51e44: patched syscall 434 -> ENOSYS(38)",
+        "internal/syscall/unix.CopyFileRange @0x5e51ad8,0x5e51aec: patched syscall 285 -> ENOSYS(38)",
+        "google3/third_party/golang/go_sys/unix/unix.PidfdOpen @0x62bfd08,0x62bfd14: patched syscall 434 -> ENOSYS(38)"
       ],
       "offsets": {
         "elf_0x0": {
-          "google3/third_party/golang/go_sys/unix/unix.Faccessat2": "0x6154fa8",
+          "google3/third_party/golang/go_sys/unix/unix.Faccessat2": "0x62bfaf8",
           "google3/third_party/golang/go_sys/unix/unix.PidfdOpen": [
-            "0x61551b8",
-            "0x61551c4"
+            "0x62bfd08",
+            "0x62bfd14"
           ],
           "internal/syscall/unix.CopyFileRange": [
-            "0x5ce7fb8",
-            "0x5ce7fcc"
+            "0x5e51ad8",
+            "0x5e51aec"
           ],
-          "internal/syscall/unix.PidFDOpen": "0x5ce8324",
-          "syscall.faccessat2": "0x5c95e14",
-          "syscall.fchmodat2": "0x5c96084"
+          "internal/syscall/unix.PidFDOpen": "0x5e51e44",
+          "syscall.faccessat2": "0x5dff294",
+          "syscall.fchmodat2": "0x5dff504"
         }
       },
       "state": "patched"
@@ -153,17 +153,17 @@
       "group": "userns",
       "id": "userns",
       "messages": [
-        "patched google3/devtools/ai/sandbox/exebox.userNamespacesBlocked @0x69190f8"
+        "patched google3/devtools/ai/sandbox/exebox.userNamespacesBlocked @0x6aa0858"
       ],
       "observed_counts": {
         "patched": 0,
         "raw": 1
       },
       "offsets": {
-        "function": "0x69190b0",
+        "function": "0x6aa0810",
         "patched": [],
         "raw": [
-          "0x69190f8"
+          "0x6aa0858"
         ]
       },
       "state": "patched"
@@ -185,7 +185,7 @@
       },
       "offsets": {
         "clean": [
-          "0x50375a9"
+          "0x51870cb"
         ],
         "rejected": [],
         "replacement": []
@@ -220,15 +220,15 @@
       },
       "offsets": {
         "raw": [
-          "0x5c82440"
+          "0x5deb8c0"
         ],
         "replacement": [],
         "rtsigprocmask_raw": [
-          "0x5c82410"
+          "0x5deb890"
         ],
         "rtsigprocmask_replacement": [],
         "setsig_raw": [
-          "0x5c3b090"
+          "0x5da4090"
         ],
         "setsig_replacement": []
       },
@@ -257,11 +257,11 @@
       },
       "offsets": {
         "atomic_raw": [
-          "0x931830c"
+          "0x957ebec"
         ],
         "atomic_replacement": [],
         "cpu_raw": [
-          "0x92aafd4"
+          "0x95119b4"
         ],
         "cpu_replacement": []
       },

@@ -423,6 +423,12 @@ public final class AndroidBridge {
     }
 
     @JavascriptInterface
+    public void relaunchAppAuth(String authToken) {
+        if (!isAuthorized(authToken)) return;
+        com.agy.core.CoreServerService.requestRelaunch(appContext);
+    }
+
+    @JavascriptInterface
     public void reportAgentActivityAuth(String authToken) {
         if (!isAuthorized(authToken)) return;
         com.agy.core.CoreRuntimeState.lastAgentActivityMs = System.currentTimeMillis();
