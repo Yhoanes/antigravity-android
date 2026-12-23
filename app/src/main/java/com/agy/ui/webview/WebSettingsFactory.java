@@ -57,7 +57,8 @@ public final class WebSettingsFactory {
             settings.setSafeBrowsingEnabled(false);
         }
         // Keep offscreen preraster disabled so Chromium TileManager dedicates its GPU
-        // tile budget to the visible conversation viewport instead of offscreen drawers.
+        // tile budget to the visible conversation viewport instead of offscreen drawers
+        // (prevents cc/tiles/tile_manager.cc tile memory exhaustion on Android 10/11+).
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             try {
                 settings.setOffscreenPreRaster(false);

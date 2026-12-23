@@ -21,8 +21,8 @@ public final class WebViewFactory {
         view.setFocusable(true);
         view.setFocusableInTouchMode(true);
         view.requestFocus(View.FOCUS_DOWN);
-        // Manifest enables hardware acceleration; keep LAYER_TYPE_NONE so Android hwui
-        // does not allocate a duplicate full-screen offscreen FBO texture over Chromium.
+        // Leave layer type at NONE so Chromium manages its own hardware compositor
+        // tiles directly (manifest enables HW accel) without a duplicate Android HWUI FBO.
         view.setLayerType(View.LAYER_TYPE_NONE, null);
         view.addJavascriptInterface(bridge, bridge.getNativeBindingName());
         // Android WebView needs an explicit focus grant for the soft keyboard to show.

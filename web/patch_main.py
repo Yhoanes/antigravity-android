@@ -344,12 +344,82 @@ def apply_chat_conversation_gpu_and_viewport_patch(content):
         'I.createElement("div",{className:"absolute inset-0 z-40 bg-black/40",style:{opacity:h?1:0,visibility:h?"visible":"hidden",\npointerEvents:h?"auto":"none",transition:ba?void 0:h?"opacity 300ms var(--ease-expo-out), visibility 0s":"opacity 300ms var(--ease-expo-out), visibility 0s 300ms"},onClick:()=>ma(XMa(!1)),"aria-hidden":"true","data-browser-occluder":h?"true":void 0,"data-testid":"sidebar-popover-backdrop"}),I.createElement("div",{className:"surface-opaque absolute inset-y-0 left-0 z-50 flex flex-col bg-background border-r border-border shadow-xl max-w-[85%]",style:{width:g,visibility:h?"visible":"hidden",transform:h?"translateX(0)":"translateX(-100%)",pointerEvents:h?"auto":"none",transition:ba?void 0:h?"transform 300ms var(--ease-expo-out), visibility 0s":"transform 300ms var(--ease-expo-out), visibility 0s 300ms"},\nrole:"dialog","aria-modal":"true","aria-hidden":!h},a)',
         "mobile_sidebar_drawer_hidden_when_closed",
     )
+    # 5. Prevent conversation-view flex/container-type:size 0px height collapse on Android 10/11 WebViews (#33, #39, #40):
+    content = must_replace(
+        content,
+        'className:"relative self-stretch flex-grow basis-0 min-h-0",style:m.scrollArea',
+        'className:"relative self-stretch flex-grow basis-0 min-h-0 flex flex-col",style:m.scrollArea',
+        "Dve_conversation_scrollArea_flex_col",
+    )
+    content = must_replace(
+        content,
+        'style:{...z.style,containerType:"size"}',
+        'style:{...z.style,containerType:_agNoCqh?"normal":"size"}',
+        "ove_autoscroll_viewport_containerType_guard",
+    )
+    content = must_replace(
+        content,
+        "function gxd(a){return`calc(75cqh - ${a}px)`}",
+        "function gxd(a){return`calc(75${_agCU} - ${a}px)`}",
+        "gxd_cqh_fallback",
+    )
+    content = must_replace(
+        content,
+        'minHeight:"50cqh"',
+        "minHeight:`50${_agCU}`",
+        "minHeight_50cqh_fallback",
+    )
+    content = must_replace(
+        content,
+        "height:`calc(100cqh - ${E.reservedOffsetPx}px)`",
+        "height:`calc(100${_agCU} - ${E.reservedOffsetPx}px)`",
+        "detached_spacer_100cqh_fallback",
+    )
+    return content
+
+
+def apply_cloud_stream_retry_patch(content):
+    # Give slow Cloud ACE uVM boots enough time before Xda declares trajectory_not_found
+    # and N5d dismisses/clears the open conversation view.
+    content = must_replace(
+        content,
+        "if(Wda(H)){if(B++,B>=5){try{x?.(H,b)}catch(M){}u?.(String(H));k=!1}}",
+        "if(Wda(H)){if(B++,B>=20){try{x?.(H,b)}catch(M){}u?.(String(H));k=!1}}",
+        "Xda_cloud_not_found_retry_limit",
+    )
+    return content
+
+
+def apply_cloud_visibility_and_has_guard_patch(content):
+    # 1. Prevent Aze() from dropping Cloud conversations that have no projectId,
+    #    belong to "outside-of-project", or arrive while readProjects is still loading.
+    content = must_replace(
+        content,
+        'return l?.cloud?!(!m||!d.has(m)):k||!m||m==="outside-of-project"||c.has(m)',
+        'return l?.cloud?(!m||m==="outside-of-project"||f||d.has(m)||c.has(m)||k):k||!m||m==="outside-of-project"||c.has(m)',
+        "Aze_show_cloud_conversations",
+    )
+    # 2. Guard :has() inside bte step-row querySelectorAll for Chromium < 105 WebViews,
+    #    preserving descendant [data-step-rows] exclusion so scroll-anchor compensation stays accurate.
+    content = must_replace(
+        content,
+        'L=(0,I.useCallback)(()=>b.current?.querySelectorAll(\'[data-step-list] > :not([data-step-rows]):not(:has([data-step-rows])):not([role="separator"]), [data-step-rows] > :not([role="separator"])\')??[],[b])',
+        'L=(0,I.useCallback)(()=>{var ha=b.current;if(!ha)return[];try{return ha.querySelectorAll(\'[data-step-list] > :not([data-step-rows]):not(:has([data-step-rows])):not([role="separator"]), [data-step-rows] > :not([role="separator"])\')}catch(_e){return Array.from(ha.querySelectorAll(\'[data-step-list] > :not([data-step-rows]):not([role="separator"]), [data-step-rows] > :not([role="separator"])\')).filter(_el=>_el.parentElement?.hasAttribute("data-step-rows")||!_el.querySelector("[data-step-rows]"))}},[b])',
+        "bte_guard_has_selector",
+    )
+    # 3. Guard :has() inside AuxPane tab strip scrollIntoViewQuery for Chromium < 105 WebViews.
+    content = must_replace(
+        content,
+        'scrollIntoViewQuery:ra?\'[data-testid="side-panel-pending-terminal-tab"]\':Za?`.agy-aux-tab:has(> [data-tab-id="${CSS.escape(Za)}"])`:',
+        'scrollIntoViewQuery:ra?\'[data-testid="side-panel-pending-terminal-tab"]\':Za?(_agHasSup?`.agy-aux-tab:has(> [data-tab-id="${CSS.escape(Za)}"])`:`[data-tab-id="${CSS.escape(Za)}"]`):',
+        "auxPane_guard_has_selector",
+    )
     return content
 
 
 def patch_main(file_path):
     if not os.path.isfile(file_path):
-        print(f"[web-patch-2.43.1] file not found: {file_path}", file=sys.stderr)
+        print(f"[web-patch-2.43.2] file not found: {file_path}", file=sys.stderr)
         return False
 
     with open(file_path, "r", encoding="utf-8") as f:
@@ -357,6 +427,7 @@ def patch_main(file_path):
 
     if (
         "_agDU=" in content
+        and "_agNoCqh=" in content
         and "Android.getTheme" in content
         and "__agMpSmartV3" in content
         and "__AgRootEB" in content
@@ -373,15 +444,16 @@ def patch_main(file_path):
         and "_agVis" in content
         and "_agHasEditableFocus" in content
         and "visibility 0s 300ms" in content
+        and 'l?.cloud?(!m||m==="outside-of-project"||f||d.has(m)||c.has(m)||k)' in content
     ):
-        print("[web-patch-2.43.1] main.js already patched (v2.43.1 Android UI + Preview + Smart Marketplace V3 + RootEB + OAuth/PDF + Notifications + GPU Tile Optimization)")
+        print("[web-patch-2.43.2] main.js already patched (v2.43.2 Android UI + Preview + Cloud Conversations + GPU Tile & Flex Containment Fix)")
         return True
 
-    # 0. Top-level viewport unit helper (_agDU = "dvh" when supported, "vh" on Chromium < 108)
+    # 0. Top-level viewport & container query unit helpers (_agDU, _agNoCqh, _agCU, _agHasSup)
     content = must_replace(
         content,
         "(function(){'use strict';var xa;",
-        '(function(){\'use strict\';var _agDU=typeof CSS!=="undefined"&&typeof CSS.supports==="function"&&CSS.supports("height","100dvh")?"dvh":"vh",xa;',
+        '(function(){\'use strict\';var _agDU=typeof CSS!=="undefined"&&typeof CSS.supports==="function"&&CSS.supports("height","100dvh")?"dvh":"vh",_agNoCqh=typeof window!=="undefined"&&typeof window.__AG_SDK_INT__==="number"&&window.__AG_SDK_INT__>0&&window.__AG_SDK_INT__<=30||typeof CSS==="undefined"||typeof CSS.supports!=="function"||!CSS.supports("height","100cqh"),_agCU=_agNoCqh?`1${_agDU}`.slice(1):"cqh",_agHasSup=typeof CSS!=="undefined"&&typeof CSS.supports==="function"&&CSS.supports("selector(:has(*))"),xa;',
         "top_level_agDU_viewport_unit",
     )
 
@@ -775,6 +847,8 @@ def patch_main(file_path):
     content = apply_notification_visibility_patch(content)
     content = apply_settings_modal_gpu_and_lazy_patch(content)
     content = apply_chat_conversation_gpu_and_viewport_patch(content)
+    content = apply_cloud_stream_retry_patch(content)
+    content = apply_cloud_visibility_and_has_guard_patch(content)
 
     assert "Desktop Mode" not in content, "Desktop Mode must not be present in Android main.js"
 

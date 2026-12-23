@@ -174,4 +174,63 @@ try {
       return JSON.parse(JSON.stringify(val));
     };
   }
+  if (typeof AbortSignal !== 'undefined' && typeof AbortController !== 'undefined') {
+    if (typeof AbortSignal.timeout !== 'function') {
+      Object.defineProperty(AbortSignal, 'timeout', {
+        value: function (ms) {
+          var ac = new AbortController();
+          var timer = setTimeout(function () {
+            try {
+              ac.abort(typeof DOMException === 'function'
+                ? new DOMException('The operation timed out.', 'TimeoutError')
+                : new Error('TimeoutError'));
+            } catch (_e) {
+              ac.abort();
+            }
+          }, Math.max(0, Number(ms) || 0));
+          if (timer && typeof timer.unref === 'function') timer.unref();
+          return ac.signal;
+        },
+        writable: true,
+        configurable: true,
+        enumerable: false
+      });
+    }
+    if (typeof AbortSignal.any !== 'function') {
+      Object.defineProperty(AbortSignal, 'any', {
+        value: function (signals) {
+          var ac = new AbortController();
+          var list = Array.prototype.slice.call(signals || []);
+          var cleanups = [];
+          function cleanup() {
+            for (var j = 0; j < cleanups.length; j++) {
+              try { cleanups[j](); } catch (_e) {}
+            }
+            cleanups.length = 0;
+          }
+          function abortFrom(sig) {
+            cleanup();
+            try { ac.abort(sig && sig.reason); } catch (_e) { ac.abort(); }
+          }
+          for (var i = 0; i < list.length; i++) {
+            var s = list[i];
+            if (!s) continue;
+            if (s.aborted) {
+              abortFrom(s);
+              return ac.signal;
+            }
+            (function (sig) {
+              var onAbort = function () { abortFrom(sig); };
+              sig.addEventListener('abort', onAbort, { once: true });
+              cleanups.push(function () { sig.removeEventListener('abort', onAbort); });
+            })(s);
+          }
+          return ac.signal;
+        },
+        writable: true,
+        configurable: true,
+        enumerable: false
+      });
+    }
+  }
 } catch (e) { warn('es2022 polyfills', e); }

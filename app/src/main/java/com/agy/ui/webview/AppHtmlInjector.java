@@ -97,6 +97,7 @@ public final class AppHtmlInjector {
                             : (theme != null && theme.mode() == com.agy.theme.ThemeColors.MODE_LIGHT ? "light" : "system")) + ";"
                     + "window.__AG_RESOLVED_THEME__="
                     + JSONObject.quote(theme != null ? theme.getTheme() : "light") + ";"
+                    + "window.__AG_SDK_INT__=" + android.os.Build.VERSION.SDK_INT + ";"
                     + "window.__agMicCallbacks={};"
                     + "window.__agResolveMicAccess=function(id,st){var fn=window.__agMicCallbacks[id];if(fn){delete window.__agMicCallbacks[id];fn(st);}};"
                     + "window.desktopMic={"
