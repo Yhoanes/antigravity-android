@@ -28,4 +28,11 @@ public final class CoreRuntimeState {
     public static volatile boolean uiInForeground = false;
     public static volatile boolean wakeLockHeld = false;
     public static volatile long lastAgentActivityMs = 0L;
+
+    /** Real-time core PID & Remote Control V2 state tracked directly from core log stream (zero disk polling). */
+    public static volatile int corePid = 0;
+    public static volatile boolean remoteTunnelConnected = false;
+    public static volatile boolean remoteTunnelConnecting = false;
+    public static volatile boolean remoteWebRtcActive = false;
+    public static volatile long lastRemotePeerActivityMs = 0L;
 }

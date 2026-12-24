@@ -3269,4 +3269,9 @@ var DICT_ZH_CN = {
   "Configure your interface layout, chat input, application behavior, and workspace defaults.": "配置界面布局、聊天输入框、应用行为及工作区默认设置。",
   "Queue until after the current turn.": "排队等待当前回合结束后发送。",
   "Search plugins...": "搜索插件...",
+  "Companion Host Mode": "伴侣主机模式",
+  "Local Host for Google Antigravity": "Google Antigravity 本地主机",
+  "Close the WebView UI to free RAM and run only the local engine for the official Google Antigravity Android app.": "关闭 WebView 界面以释放内存，仅运行本地引擎供 Google Antigravity 官方 Android 应用连接。",
+  "Host Device Name": "主机设备名称",
+  "Device label shown in the official Google Antigravity app when connecting.": "连接时在 Google Antigravity 官方应用中显示的设备名称。",
 };

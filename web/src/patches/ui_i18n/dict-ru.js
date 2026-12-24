@@ -3269,4 +3269,9 @@ var DICT_RU = {
   "Configure your interface layout, chat input, application behavior, and workspace defaults.": "Настройте макет интерфейса, поле ввода чата, поведение приложения и параметры рабочей области по умолчанию.",
   "Queue until after the current turn.": "Поставить в очередь до завершения текущего шага.",
   "Search plugins...": "Поиск плагинов...",
+  "Companion Host Mode": "Режим компаньона-хоста",
+  "Local Host for Google Antigravity": "Локальный хост для Google Antigravity",
+  "Close the WebView UI to free RAM and run only the local engine for the official Google Antigravity Android app.": "Выгрузить интерфейс WebView для экономии ОЗУ и оставить только локальное ядро для официального приложения Google Antigravity.",
+  "Host Device Name": "Имя хост-устройства",
+  "Device label shown in the official Google Antigravity app when connecting.": "Имя устройства, отображаемое при подключении в официальном приложении Google Antigravity.",
 };

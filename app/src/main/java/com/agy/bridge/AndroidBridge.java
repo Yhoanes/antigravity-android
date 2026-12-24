@@ -446,4 +446,51 @@ public final class AndroidBridge {
             com.agy.core.CoreServerService.notifyPowerStateChanged();
         }
     }
+
+    @JavascriptInterface
+    public String getHostModeSettingsJson() {
+        try {
+            org.json.JSONObject o = new org.json.JSONObject();
+            o.put("hostMode", com.agy.host.HostModePrefs.isCompanionHostMode(appContext));
+            o.put("remoteControlEnabled", com.agy.host.HostModePrefs.isRemoteControlEnabled(appContext));
+            o.put("hostname", com.agy.host.HostModePrefs.getRemoteControlHostname(appContext));
+            boolean officialInstalled = false;
+            try {
+                android.content.pm.PackageManager pm = appContext.getPackageManager();
+                officialInstalled = pm != null
+                        && pm.getLaunchIntentForPackage(com.agy.host.HostModePrefs.OFFICIAL_ANDROID_APP_PKG) != null;
+            } catch (Throwable ignored) {
+            }
+            o.put("officialAppInstalled", officialInstalled);
+            return o.toString();
+        } catch (Throwable t) {
+            return "{\"hostMode\":false,\"remoteControlEnabled\":false,\"hostname\":\"android-local-host\",\"officialAppInstalled\":false}";
+        }
+    }
+
+    @JavascriptInterface
+    public String setHostDeviceNameAuth(String authToken, String hostname) {
+        if (!isAuthorized(authToken)) return "";
+        String saved = com.agy.host.HostModePrefs.setRemoteControlHostname(appContext, hostname);
+        com.agy.core.CoreServerService.refreshNotification();
+        return saved;
+    }
+
+    @JavascriptInterface
+    public boolean enterHostModeAuth(String authToken, String hostname) {
+        if (!isAuthorized(authToken)) return false;
+        MainActivity act = MainActivity.activeActivity;
+        if (act != null) {
+            act.enterCompanionHostMode(hostname);
+            return true;
+        }
+        if (hostname != null && !hostname.trim().isEmpty()) {
+            com.agy.host.HostModePrefs.setCompanionHostMode(appContext, true, true, hostname);
+        } else {
+            com.agy.host.HostModePrefs.setCompanionHostMode(appContext, true, true);
+        }
+        com.agy.core.CoreServerService.refreshNotification();
+        com.agy.core.CoreServerService.notifyPowerStateChanged();
+        return true;
+    }
 }

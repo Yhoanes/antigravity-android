@@ -3269,4 +3269,9 @@ var DICT_ES = {
   "Configure your interface layout, chat input, application behavior, and workspace defaults.": "Configura el diseño de la interfaz, el cuadro de entrada, el comportamiento de la aplicación y los valores predeterminados del espacio de trabajo.",
   "Queue until after the current turn.": "Poner en cola hasta después del turno actual.",
   "Search plugins...": "Buscar plugins...",
+  "Companion Host Mode": "Modo Host complementario",
+  "Local Host for Google Antigravity": "Host local para Google Antigravity",
+  "Close the WebView UI to free RAM and run only the local engine for the official Google Antigravity Android app.": "Cierra la interfaz WebView para liberar RAM y deja solo el motor local para la app oficial de Google Antigravity en Android.",
+  "Host Device Name": "Nombre del equipo Host",
+  "Device label shown in the official Google Antigravity app when connecting.": "Etiqueta que aparece en la app oficial de Google Antigravity al conectarte.",
 };

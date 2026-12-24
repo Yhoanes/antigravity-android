@@ -159,6 +159,7 @@ public final class BackupManager {
         Thread t = new Thread(() -> {
             try {
                 File filesDir = appContext.getFilesDir();
+                String preservedLocalUuid = readLocalInstallationUuid(filesDir);
                 List<ExportItem> cList = collectExportItems(filesDir, true, false, false);
                 List<ExportItem> sList = collectExportItems(filesDir, false, true, false);
                 List<ExportItem> pList = collectExportItems(filesDir, false, false, true);
@@ -316,6 +317,7 @@ public final class BackupManager {
             long writtenBytes = 0L;
             try {
                 File filesDir = appContext.getFilesDir();
+                String preservedLocalUuid = readLocalInstallationUuid(filesDir);
                 List<ExportItem> items = collectExportItems(filesDir, doConv, doSkills, doProj);
                 if (items.isEmpty()) {
                     updateState(STATE_ERROR, "No matching data found to export yet.", 0);
@@ -567,6 +569,7 @@ public final class BackupManager {
             boolean serviceStopped = false;
             try {
                 File filesDir = appContext.getFilesDir();
+                String preservedLocalUuid = readLocalInstallationUuid(filesDir);
 
                 // 1. Cleanly stop CoreServerService so language_server closes SQLite WAL descriptors
                 int port = CoreRuntimeState.httpsPort > 0 ? CoreRuntimeState.httpsPort : 45157;
@@ -703,7 +706,10 @@ public final class BackupManager {
                     }
                 }
 
-                // 4. Re-run Android plugin normalization & CLI wrapper registration for restored plugins
+                // 4. Sanitize restored config & preserve local device installation_uuid
+                sanitizeRestoredStateForDevice(filesDir, preservedLocalUuid);
+
+                // 5. Re-run Android plugin normalization & CLI wrapper registration for restored plugins
                 if (!restoredPluginNames.isEmpty()) {
                     updateState(STATE_RESTORING, "Configuring restored plugins\u2026 95%", 95);
                     EngineBridge eb = new EngineBridge(new RuntimeManager(appContext));
@@ -957,6 +963,11 @@ public final class BackupManager {
         if (relPath == null) return true;
         String lower = relPath.toLowerCase(Locale.US);
         if (lower.equals(".gemini/jetski-standalone-oauth-token")
+                || lower.startsWith(".gemini/jetski-standalone-oauth-token-")
+                || lower.equals(".gemini/antigravity-app/installation_id")
+                || lower.equals(".gemini/antigravity-ide/installation_id")
+                || lower.startsWith(".config/antigravity/")
+                || lower.equals(".config/antigravity")
                 || lower.startsWith(".gemini/antigravity/plugin_data")
                 || lower.startsWith(".gemini/antigravity-app/plugin_data")
                 || lower.startsWith(".keys/")
@@ -969,6 +980,14 @@ public final class BackupManager {
         return base.equals("token.json")
                 || base.equals("tokens.json")
                 || base.equals("credentials.json")
+                || base.equals("plugin-secrets.json")
+                || base.equals("plugin-secrets.json.write.lock")
+                || base.equals("byok-secrets.json")
+                || base.equals("credential-user-scope")
+                || base.equals("installation_id")
+                || base.equals("jetski-standalone-oauth-token")
+                || base.equals("jetski-standalone-oauth-token-unified")
+                || base.equals("jetski-standalone-oauth-token-unified-session")
                 || base.equals("signing.env")
                 || base.equals(".netrc")
                 || base.equals("adbkey")
@@ -980,6 +999,81 @@ public final class BackupManager {
                 || base.endsWith(".p12")
                 || base.endsWith(".pfx")
                 || base.endsWith(".agy_restore_tmp");
+    }
+
+    private static String readLocalInstallationUuid(File filesDir) {
+        try {
+            File idFile = new File(filesDir, ".gemini/antigravity-app/installation_id");
+            if (idFile.isFile() && idFile.length() >= 32 && idFile.length() <= 64) {
+                String id = readSmallText(idFile).trim();
+                if (!id.isEmpty()) {
+                    return id;
+                }
+            }
+            File pbFile = new File(filesDir, ".gemini/antigravity-app/antigravity_state.pbtxt");
+            if (pbFile.isFile()) {
+                String pb = readSmallText(pbFile);
+                java.util.regex.Matcher m = java.util.regex.Pattern
+                        .compile("installation_uuid:\\s*\"([^\"]+)\"").matcher(pb);
+                if (m.find()) {
+                    return m.group(1).trim();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private static void sanitizeRestoredStateForDevice(File filesDir, String preservedLocalUuid) {
+        try {
+            File cfg = new File(filesDir, ".gemini/config/config.json");
+            if (cfg.isFile() && cfg.length() > 0) {
+                String raw = readSmallText(cfg).trim();
+                if (!raw.isEmpty()) {
+                    JSONObject root = new JSONObject(raw);
+                    JSONObject us = root.optJSONObject("userSettings");
+                    if (us != null && us.optBoolean("remoteControlEnabled", false)) {
+                        us.put("remoteControlEnabled", false);
+                        com.agy.util.AtomicFileWriter.writeText(cfg, root.toString(2) + "\n");
+                        Log.i(TAG, "forced remoteControlEnabled=false on restored config.json");
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        if (preservedLocalUuid == null || preservedLocalUuid.isEmpty()) {
+            return;
+        }
+        for (String rel : new String[]{
+                ".gemini/antigravity-app/antigravity_state.pbtxt",
+                ".gemini/antigravity-app/jetski_state.pbtxt"
+        }) {
+            try {
+                File pb = new File(filesDir, rel);
+                if (!pb.isFile()) continue;
+                String txt = readSmallText(pb);
+                String updated = txt.replaceAll(
+                        "installation_uuid:\\s*\"[^\"]+\"",
+                        "installation_uuid: \"" + java.util.regex.Matcher.quoteReplacement(preservedLocalUuid) + "\"");
+                if (!updated.equals(txt)) {
+                    com.agy.util.AtomicFileWriter.writeText(pb, updated);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    private static String readSmallText(File f) throws IOException {
+        try (FileInputStream fis = new FileInputStream(f);
+             ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
+            byte[] b = new byte[4096];
+            int n;
+            while ((n = fis.read(b)) > 0) {
+                bos.write(b, 0, n);
+                if (bos.size() >= 256 * 1024) break;
+            }
+            return new String(bos.toByteArray(), StandardCharsets.UTF_8);
+        }
     }
 
     /** Skipped during export & size estimation to avoid transient scratch/cache/duplicate log bloat. */

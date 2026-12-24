@@ -88,6 +88,14 @@ public final class AgyDocumentsProvider extends DocumentsProvider {
                     "token.json",
                     "tokens.json",
                     "credentials.json",
+                    "plugin-secrets.json",
+                    "plugin-secrets.json.write.lock",
+                    "byok-secrets.json",
+                    "credential-user-scope",
+                    "installation_id",
+                    "jetski-standalone-oauth-token",
+                    "jetski-standalone-oauth-token-unified",
+                    "jetski-standalone-oauth-token-unified-session",
                     "signing.env",
                     ".netrc",
                     "adbkey",
@@ -110,11 +118,16 @@ public final class AgyDocumentsProvider extends DocumentsProvider {
     static {
         Set<String> s = new HashSet<>();
         s.add((OAuthConstants.TOKEN_DIR + "/" + OAuthConstants.TOKEN_NAME).toLowerCase(Locale.US));
+        s.add((OAuthConstants.TOKEN_DIR + "/" + OAuthConstants.TOKEN_UNIFIED_NAME).toLowerCase(Locale.US));
+        s.add((OAuthConstants.TOKEN_DIR + "/" + OAuthConstants.TOKEN_UNIFIED_SESSION_NAME).toLowerCase(Locale.US));
         s.add("runtime");
         s.add("web");
         s.add("logs");
+        s.add(".config/antigravity");
         s.add(".gemini/runtime");
         s.add(".gemini/antigravity-app/daemon");
+        s.add(".gemini/antigravity-app/installation_id");
+        s.add(".gemini/antigravity-ide/installation_id");
         s.add(".gemini/antigravity-app/plugin_data");
         s.add(".gemini/antigravity/plugin_data");
         s.add(".ssh");

@@ -45,7 +45,7 @@
       "mode": "patch",
       "file": "syscalls",
       "module": "groups/syscalls/module.py",
-      "description": "Retarget Android-seccomp-trapped syscalls (faccessat2 439->48, fchmodat2 452->53) and stub pidfd_open(434)/copy_file_range(285)->ENOSYS inside Go function bodies.",
+      "description": "Retarget Android-seccomp-trapped syscalls (faccessat2 439->48, fchmodat2 452->53), stub pidfd_open(434)/copy_file_range(285)->ENOSYS, and allow Pion WebRTC UpdateInterfaces STUN/TURN fallback on Android 11+ NetlinkRIB EACCES.",
       "precondition": "each Go ELF must have a parsable pclntab resolving runtime.memmove and runtime.text; target instruction sequences must be unique inside each function body.",
       "expected_counts": {
         "main": {

@@ -84,12 +84,12 @@ Exposed via `addJavascriptInterface(bridge, "Android")` (and aliased to `window.
 
 ## 3. Layer 3: Patched Go Core Engine (`patches/`)
 
-The core binary (`language_server`, ~268 MB / 256 MiB in `v2.43.2`) is a 64-bit ELF executable compiled for Linux AArch64. Because Android kernels and environments diverge from standard GNU/Linux distributions, it undergoes automated Ahead-of-Time patching:
+The core binary (`language_server`, ~268 MB / 256 MiB in `v2.43.3`) is a 64-bit ELF executable compiled for Linux AArch64. Because Android kernels and environments diverge from standard GNU/Linux distributions, it undergoes automated Ahead-of-Time patching:
 
 ```
 [Vanilla Go Core ELF]
         │
-        ├──> groups/syscalls: seccomp bypass (faccessat2 / fchmodat2 -> faccessat / fchmodat)
+        ├──> groups/syscalls: seccomp bypass (faccessat2/fchmodat2 -> faccessat/fchmodat, pion UpdateInterfaces WebRTC)
         ├──> groups/resolv:   length-preserving DNS path rewrite (/etc/resolv.conf -> etc//resolv.conf)
         ├──> groups/sigill:   preserve LD_PRELOAD SIGILL handler (liblse_compat.so on ARMv8.0-A)
         ├──> groups/failfast: ARMv8.0-A .preinit_array CPU feature & preinit atomic compatibility

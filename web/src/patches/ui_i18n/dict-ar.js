@@ -3269,4 +3269,9 @@ var DICT_AR = {
   "Configure your interface layout, chat input, application behavior, and workspace defaults.": "اضبط تخطيط الواجهة ومربع إدخال الدردشة وسلوك التطبيق والإعدادات الافتراضية لمساحة العمل.",
   "Queue until after the current turn.": "وضع في قائمة الانتظار حتى انتهاء الدور الحالي.",
   "Search plugins...": "البحث في الملحقات...",
+  "Companion Host Mode": "وضع المضيف المرافق",
+  "Local Host for Google Antigravity": "مضيف محلي لتطبيق Google Antigravity",
+  "Close the WebView UI to free RAM and run only the local engine for the official Google Antigravity Android app.": "إغلاق واجهة WebView لتوفير الذاكرة وتشغيل المحرك المحلي فقط لتطبيق Google Antigravity الرسمي على أندرويد.",
+  "Host Device Name": "اسم جهاز المضيف",
+  "Device label shown in the official Google Antigravity app when connecting.": "الاسم الظاهر في تطبيق Google Antigravity الرسمي عند الاتصال.",
 };

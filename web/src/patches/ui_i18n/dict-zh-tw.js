@@ -3269,4 +3269,9 @@ var DICT_ZH_TW = {
   "Configure your interface layout, chat input, application behavior, and workspace defaults.": "設定介面版面配置、聊天輸入框、應用程式行為與工作區預設值。",
   "Queue until after the current turn.": "排隊等待目前回合結束後傳送。",
   "Search plugins...": "搜尋外掛程式...",
+  "Companion Host Mode": "伴侶主機模式",
+  "Local Host for Google Antigravity": "Google Antigravity 本機主機",
+  "Close the WebView UI to free RAM and run only the local engine for the official Google Antigravity Android app.": "關閉 WebView 介面以釋放記憶體，僅執行本機引擎供 Google Antigravity 官方 Android 應用程式連線。",
+  "Host Device Name": "主機裝置名稱",
+  "Device label shown in the official Google Antigravity app when connecting.": "連線時在 Google Antigravity 官方應用程式中顯示的裝置名稱。",
 };

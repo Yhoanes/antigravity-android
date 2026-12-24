@@ -3,6 +3,7 @@ package com.agy.runtime;
 import android.content.Context;
 import android.util.Log;
 
+import com.agy.oauth.OAuthTokenStore;
 import com.agy.util.AtomicFileWriter;
 import com.agy.util.FileModeUtil;
 import com.agy.util.IoUtil;
@@ -13,6 +14,7 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
+import java.util.UUID;
 
 /**
  * Materializes a fully-onboarded state before the core starts, so the Welcome
@@ -22,6 +24,7 @@ import java.io.InputStream;
 public final class OnboardingSeeder {
 
     private static final String TAG = "OnboardingSeeder";
+    public static final String SEED_TEMPLATE_UUID = "5b21c18a-32a1-46bf-95f3-19a809c25df0";
 
     private OnboardingSeeder() {
     }
@@ -32,9 +35,11 @@ public final class OnboardingSeeder {
                 Log.w(TAG, "cannot create " + appData);
                 return;
             }
-            seedStateFile(appContext, "jetski_state.pbtxt", new File(appData, "jetski_state.pbtxt"));
-            seedStateFile(appContext, "antigravity_state.pbtxt",
-                    new File(appData, "antigravity_state.pbtxt"));
+            File jetskiPb = new File(appData, "jetski_state.pbtxt");
+            File agyPb = new File(appData, "antigravity_state.pbtxt");
+            seedStateFile(appContext, "jetski_state.pbtxt", jetskiPb);
+            seedStateFile(appContext, "antigravity_state.pbtxt", agyPb);
+            ensureUniqueDeviceInstallationUuid(appContext, appData, jetskiPb, agyPb);
             new File(appData, "plugins").mkdirs();
             new File(appData, "skills").mkdirs();
 
@@ -289,6 +294,75 @@ public final class OnboardingSeeder {
             AtomicFileWriter.writeText(target, content);
         }
         Log.i(TAG, "seeded onboarding state (was missing): " + target);
+    }
+
+    /**
+     * Ensures every device has a unique cryptographic installation_uuid in
+     * antigravity_state.pbtxt / jetski_state.pbtxt (used as the Remote Control
+     * Host instanceId). If {@code installation_id} already exists on disk (used by
+     * composite_token_storage to encrypt the OAuth token), it is preserved verbatim
+     * and reused to replace any leftover {@link #SEED_TEMPLATE_UUID} in *.pbtxt so
+     * upgraded installs also receive a unique Host ID without invalidating login.
+     */
+    private static void ensureUniqueDeviceInstallationUuid(Context appContext,
+                                                          File appData,
+                                                          File jetskiPb,
+                                                          File agyPb) {
+        try {
+            File installIdFile = new File(appData, "installation_id");
+            String existingId = null;
+            if (installIdFile.isFile() && installIdFile.length() >= 32 && installIdFile.length() <= 64) {
+                try (InputStream in = new FileInputStream(installIdFile)) {
+                    existingId = IoUtil.readAll(in, "UTF-8").trim();
+                } catch (Exception ignored) {
+                }
+            }
+            boolean hasExistingToken = OAuthTokenStore.hasToken(appContext);
+            boolean idMissingOrTemplate = existingId == null || existingId.isEmpty()
+                    || SEED_TEMPLATE_UUID.equalsIgnoreCase(existingId);
+
+            String agyTxt = readTextQuietly(agyPb);
+            String jetskiTxt = readTextQuietly(jetskiPb);
+            boolean pbHasTemplate = (agyTxt != null && agyTxt.contains(SEED_TEMPLATE_UUID))
+                    || (jetskiTxt != null && jetskiTxt.contains(SEED_TEMPLATE_UUID));
+
+            if (!idMissingOrTemplate && !pbHasTemplate) {
+                return;
+            }
+
+            String deviceUuid;
+            if (!idMissingOrTemplate) {
+                deviceUuid = existingId;
+            } else {
+                deviceUuid = UUID.randomUUID().toString();
+                // Only write installation_id when missing (or template while logged out) so we
+                // never clobber an active encrypted OAuth token key.
+                if (!installIdFile.isFile() || !hasExistingToken) {
+                    AtomicFileWriter.writeText(installIdFile, deviceUuid);
+                }
+            }
+
+            if (agyTxt != null && agyTxt.contains(SEED_TEMPLATE_UUID)) {
+                AtomicFileWriter.writeText(agyPb, agyTxt.replace(SEED_TEMPLATE_UUID, deviceUuid));
+            }
+            if (jetskiTxt != null && jetskiTxt.contains(SEED_TEMPLATE_UUID)) {
+                AtomicFileWriter.writeText(jetskiPb, jetskiTxt.replace(SEED_TEMPLATE_UUID, deviceUuid));
+            }
+            Log.i(TAG, "synchronized unique per-device installation_uuid");
+        } catch (Exception e) {
+            Log.w(TAG, "ensureUniqueDeviceInstallationUuid notice: " + e.getMessage());
+        }
+    }
+
+    private static String readTextQuietly(File file) {
+        if (file == null || !file.isFile() || file.length() == 0) {
+            return null;
+        }
+        try (InputStream in = new FileInputStream(file)) {
+            return IoUtil.readAll(in, "UTF-8");
+        } catch (Exception ignored) {
+            return null;
+        }
     }
 
     private static boolean isKernelUserNsSupported() {

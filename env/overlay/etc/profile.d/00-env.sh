@@ -2,7 +2,14 @@
 export HOME="${HOME:-$(dirname "$PREFIX")}"
 export ANTIGRAVITY_APP_DATA_DIR="${ANTIGRAVITY_APP_DATA_DIR:-$HOME/.gemini/antigravity-app}"
 export TMPDIR="$PREFIX/tmp"
-export PATH="$PREFIX/bin:$HOME/runtime/bin:$ANTIGRAVITY_APP_DATA_DIR/bin:$HOME/.local/bin:/system/bin"
+_agy_shim_path=""
+for _p in $(printf '%s' "${PATH:-}" | tr ':' ' '); do
+    case "$_p" in
+        *plugin_cli_shims*) _agy_shim_path="${_agy_shim_path:+$_agy_shim_path:}$_p" ;;
+    esac
+done
+export PATH="${_agy_shim_path:+$_agy_shim_path:}$PREFIX/bin:$HOME/runtime/bin:$ANTIGRAVITY_APP_DATA_DIR/bin:$HOME/.local/bin:/system/bin"
+unset _agy_shim_path _p
 export LD_LIBRARY_PATH="$PREFIX/lib"
 if [ -f "$PREFIX/lib/libagy-go-dns.so" ] && [ -f "$PREFIX/lib/libtermux-exec.so" ]; then
     export LD_PRELOAD="$PREFIX/lib/libagy-go-dns.so:$PREFIX/lib/libtermux-exec.so"
