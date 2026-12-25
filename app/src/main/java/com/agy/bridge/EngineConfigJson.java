@@ -46,7 +46,8 @@ public final class EngineConfigJson {
             String resolvedLang = com.agy.i18n.AppLanguageManager.resolveLanguage(appContext);
             String upstreamLocale = "zh-cn".equals(resolvedLang) ? "zh-CN"
                     : ("zh-tw".equals(resolvedLang) ? "zh-TW"
-                    : ("es".equals(resolvedLang) || "ru".equals(resolvedLang) ? resolvedLang : "en"));
+                    : ("pt-br".equals(resolvedLang) ? "pt-BR"
+                    : ("es".equals(resolvedLang) || "ru".equals(resolvedLang) ? resolvedLang : "en")));
             o.put("locale", upstreamLocale);
             return o.toString();
         } catch (Exception e) {

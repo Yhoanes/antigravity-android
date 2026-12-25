@@ -677,10 +677,11 @@ public final class HostDashboardView extends ScrollView {
                 "المحرك المحلي نشط بدون واجهة WebView",
                 "本地引擎运行中（已关闭 WebView 界面）",
                 "本機引擎運作中（已關閉 WebView 介面）",
-                "Локальное ядро активно без интерфейса WebView"));
+                "Локальное ядро активно без интерфейса WebView",
+                "Motor local ativo sem interface WebView"));
 
         secStatusHdr.setTextColor(fg);
-        secStatusHdr.setText(tr("Host Status", "Estado del Host", "حالة المضيف", "主机状态", "主機狀態", "Статус хоста"));
+        secStatusHdr.setText(tr("Host Status", "Estado del Host", "حالة المضيف", "主机状态", "主機狀態", "Статус хоста", "Status do Host"));
         statusCard.setBackground(roundedRect(cardBg, border, dp(12)));
 
         statusTitle.setTextColor(fg);
@@ -689,24 +690,24 @@ public final class HostDashboardView extends ScrollView {
         ramBadge.setBackground(roundedRect(secBg, secBorder, dp(6)));
 
         styleSecondaryButton(retryBtn, secBg, secBorder, fg);
-        retryBtn.setText(tr("Retry", "Reintentar", "إعادة المحاولة", "重试", "重試", "Повторить"));
+        retryBtn.setText(tr("Retry", "Reintentar", "إعادة المحاولة", "重试", "重試", "Повторить", "Tentar novamente"));
 
         div1.setBackgroundColor(border);
         div2.setBackgroundColor(border);
         div3.setBackgroundColor(border);
 
         accountLabel.setTextColor(fg);
-        accountLabel.setText(tr("Account", "Cuenta", "الحساب", "账号", "帳號", "Аккаунт"));
+        accountLabel.setText(tr("Account", "Cuenta", "الحساب", "账号", "帳號", "Аккаунт", "Conta"));
         accountValue.setTextColor(muted);
         styleSecondaryButton(signInBtn, secBg, secBorder, fg);
-        signInBtn.setText(tr("Sign in", "Iniciar sesión", "تسجيل الدخول", "登录", "登入", "Войти"));
+        signInBtn.setText(tr("Sign in", "Iniciar sesión", "تسجيل الدخول", "登录", "登入", "Войти", "Entrar"));
 
         remoteRow.setBackground(new RippleDrawable(
                 ColorStateList.valueOf(dark ? 0x16FFFFFF : 0x12000000),
                 null,
                 roundedRect(0xFFFFFFFF, 0xFFFFFFFF, 0)));
         remoteLabel.setTextColor(fg);
-        remoteLabel.setText(tr("Remote Control", "Control remoto", "التحكم عن بُعد", "远程控制", "遠端控制", "Удалённый доступ"));
+        remoteLabel.setText(tr("Remote Control", "Control remoto", "التحكم عن بُعد", "远程控制", "遠端控制", "Удалённый доступ", "Controle remoto"));
         remoteDesc.setTextColor(muted);
         remoteDesc.setText(tr(
                 "Allow connections from your Google account",
@@ -714,19 +715,20 @@ public final class HostDashboardView extends ScrollView {
                 "السماح بالاتصال من حساب Google الخاص بك",
                 "允许通过同一 Google 账号连接",
                 "允許透過同一 Google 帳號連線",
-                "Разрешить подключение с вашего аккаунта Google"));
+                "Разрешить подключение с вашего аккаунта Google",
+                "Permitir conexões da sua conta Google"));
         styleSwitch(HostModePrefs.isRemoteControlEnabled(activity));
 
         hostNameLabel.setTextColor(fg);
-        hostNameLabel.setText(tr("Device Name", "Nombre del equipo", "اسم الجهاز", "设备名称", "裝置名稱", "Имя устройства"));
+        hostNameLabel.setText(tr("Device Name", "Nombre del equipo", "اسم الجهاز", "设备名称", "裝置名稱", "Имя устройства", "Nome do dispositivo"));
         hostNameValue.setTextColor(muted);
         hostNameValue.setText(HostModePrefs.getRemoteControlHostname(activity));
 
         styleSecondaryButton(pairingCodeBtn, secBg, secBorder, fg);
-        pairingCodeBtn.setText(tr("Pairing code", "Código", "رمز الإقران", "配对码", "配對碼", "Код"));
+        pairingCodeBtn.setText(tr("Pairing code", "Código", "رمز الإقران", "配对码", "配對碼", "Код", "Código de pareamento"));
 
         styleSecondaryButton(editHostBtn, secBg, secBorder, fg);
-        editHostBtn.setText(tr("Edit", "Editar", "تعديل", "编辑", "編輯", "Изменить"));
+        editHostBtn.setText(tr("Edit", "Editar", "تعديل", "编辑", "編輯", "Изменить", "Editar"));
 
         secClientHdr.setTextColor(fg);
         secClientHdr.setText(tr(
@@ -735,7 +737,8 @@ public final class HostDashboardView extends ScrollView {
                 "تطبيق Google Antigravity الرسمي",
                 "Google Antigravity 官方应用",
                 "Google Antigravity 官方應用程式",
-                "Официальное приложение Google Antigravity"));
+                "Официальное приложение Google Antigravity",
+                "App oficial Google Antigravity"));
         clientCard.setBackground(roundedRect(cardBg, border, dp(12)));
         clientDesc.setTextColor(muted);
         clientDesc.setText(tr(
@@ -744,7 +747,8 @@ public final class HostDashboardView extends ScrollView {
                 "افتح تطبيق Google Antigravity الرسمي بنفس الحساب واختر هذا الجهاز كبيئة عمل.",
                 "打开登录同一账号的 Google Antigravity 官方应用，并在环境列表中选择此设备。",
                 "開啟登入同一帳號的 Google Antigravity 官方應用程式，並在環境清單中選擇此裝置。",
-                "Откройте официальное приложение Google Antigravity с тем же аккаунтом и выберите это устройство в списке окружений."));
+                "Откройте официальное приложение Google Antigravity с тем же аккаунтом и выберите это устройство в списке окружений.",
+                "Abra o app oficial do Google Antigravity para Android conectado com a mesma conta e selecione este dispositivo em Ambientes."));
 
         openOfficialBtn.setTextColor(primaryFg);
         openOfficialBtn.setBackground(rippleRoundedRect(
@@ -752,7 +756,7 @@ public final class HostDashboardView extends ScrollView {
         updateOfficialButtonLabel();
 
         secModeHdr.setTextColor(fg);
-        secModeHdr.setText(tr("Interface & Power", "Interfaz y energía", "الواجهة والطاقة", "界面与电源", "介面與電源", "Интерфейс и питание"));
+        secModeHdr.setText(tr("Interface & Power", "Interfaz y energía", "الواجهة والطاقة", "界面与电源", "介面與電源", "Интерфейс и питание", "Interface e energia"));
         modeCard.setBackground(roundedRect(cardBg, border, dp(12)));
         modeDesc.setTextColor(muted);
         modeDesc.setText(tr(
@@ -761,7 +765,8 @@ public final class HostDashboardView extends ScrollView {
                 "تم إيقاف واجهة WebView لتوفير الذاكرة أثناء العمل من التطبيق الرسمي. يمكنك استعادة الواجهة الكاملة في أي وقت.",
                 "已卸载 WebView 界面以释放内存，你随时可以恢复完整桌面界面。",
                 "已卸載 WebView 介面以釋放記憶體，你隨時可以恢復完整介面。",
-                "Интерфейс WebView выгружен для экономии ОЗУ. Вы можете вернуть полный интерфейс в любой момент."));
+                "Интерфейс WebView выгружен для экономии ОЗУ. Вы можете вернуть полный интерфейс в любой момент.",
+                "A interface WebView é descarregada para liberar memória enquanto você programa pelo app oficial. Você pode restaurar a interface completa quando quiser."));
 
         styleSecondaryButton(fullUiBtn, secBg, secBorder, fg);
         fullUiBtn.setText(tr(
@@ -770,7 +775,8 @@ public final class HostDashboardView extends ScrollView {
                 "التبديل إلى الواجهة الكاملة",
                 "切换回完整界面",
                 "切換回完整介面",
-                "Вернуть полный интерфейс"));
+                "Вернуть полный интерфейс",
+                "Voltar para a interface completa"));
 
         styleSecondaryButton(stopBtn, secBg, secBorder, muted);
         stopBtn.setText(tr(
@@ -779,12 +785,13 @@ public final class HostDashboardView extends ScrollView {
                 "إيقاف المحرك والخروج",
                 "停止引擎并退出",
                 "停止引擎並退出",
-                "Остановить ядро и выйти"));
+                "Остановить ядро и выйти",
+                "Parar motor e sair"));
 
         if (lastSnapshot == null) {
             setDotColor(0xFFF59E0B);
-            statusTitle.setText(tr("Starting engine…", "Iniciando motor…", "جارٍ تشغيل المحرك…", "正在启动引擎…", "正在啟動引擎…", "Запуск ядра…"));
-            statusDetail.setText(tr("Preparing local workspace", "Preparando entorno local", "جارٍ تحضير البيئة المحلية", "正在准备本地环境", "正在準備本機環境", "Подготовка локального окружения"));
+            statusTitle.setText(tr("Starting engine…", "Iniciando motor…", "جارٍ تشغيل المحرك…", "正在启动引擎…", "正在啟動引擎…", "Запуск ядра…", "Iniciando motor…"));
+            statusDetail.setText(tr("Preparing local workspace", "Preparando entorno local", "جارٍ تحضير البيئة المحلية", "正在准备本地环境", "正在準備本機環境", "Подготовка локального окружения", "Preparando ambiente local"));
         }
     }
 
@@ -802,7 +809,7 @@ public final class HostDashboardView extends ScrollView {
 
         if (snap.coreError != null && !snap.coreRestarting) {
             setDotColor(0xFFEF4444);
-            statusTitle.setText(tr("Engine stopped", "Motor detenido con error", "توقف المحرك", "引擎已停止", "引擎已停止", "Ядро остановлено"));
+            statusTitle.setText(tr("Engine stopped", "Motor detenido con error", "توقف المحرك", "引擎已停止", "引擎已停止", "Ядро остановлено", "Motor parado"));
             String firstLine = snap.coreError;
             int nl = firstLine.indexOf('\n');
             if (nl > 0) firstLine = firstLine.substring(0, nl);
@@ -812,30 +819,32 @@ public final class HostDashboardView extends ScrollView {
         } else if (!snap.coreReady || snap.coreRestarting) {
             retryBtn.setVisibility(View.GONE);
             setDotColor(0xFFF59E0B);
-            statusTitle.setText(tr("Starting engine…", "Iniciando motor…", "جارٍ تشغيل المحرك…", "正在启动引擎…", "正在啟動引擎…", "Запуск ядра…"));
-            statusDetail.setText(tr("Initializing local runtime", "Inicializando entorno local", "جارٍ تهيئة البيئة", "正在初始化运行环境", "正在初始化執行環境", "Инициализация окружения"));
+            statusTitle.setText(tr("Starting engine…", "Iniciando motor…", "جارٍ تشغيل المحرك…", "正在启动引擎…", "正在啟動引擎…", "Запуск ядра…", "Iniciando motor…"));
+            statusDetail.setText(tr("Initializing local runtime", "Inicializando entorno local", "جارٍ تهيئة البيئة", "正在初始化运行环境", "正在初始化執行環境", "Инициализация окружения", "Inicializando ambiente local"));
         } else if (!snap.signedIn) {
             retryBtn.setVisibility(View.GONE);
             setDotColor(0xFFF59E0B);
-            statusTitle.setText(tr("Sign-in required", "Requiere iniciar sesión", "يلزم تسجيل الدخول", "需要登录账号", "需要登入帳號", "Требуется вход"));
+            statusTitle.setText(tr("Sign-in required", "Requiere iniciar sesión", "يلزم تسجيل الدخول", "需要登录账号", "需要登入帳號", "Требуется вход", "Login necessário"));
             statusDetail.setText(tr(
                     "Sign in to link this host with your Google account",
                     "Inicia sesión para vincular este Host con tu cuenta",
                     "سجّل الدخول لربط هذا المضيف بحسابك",
                     "登录 Google 账号以关联此主机",
                     "登入 Google 帳號以連結此主機",
-                    "Войдите в аккаунт Google для привязки хоста"));
+                    "Войдите в аккаунт Google для привязки хоста",
+                    "Entre para vincular este Host à sua conta Google"));
         } else if (!snap.remoteEnabledSetting) {
             retryBtn.setVisibility(View.GONE);
             setDotColor(0xFF71717A);
-            statusTitle.setText(tr("Remote Control paused", "Control remoto en pausa", "التحكم عن بُعد متوقف مؤقتاً", "远程控制已暂停", "遠端控制已暫停", "Удалённый доступ приостановлен"));
+            statusTitle.setText(tr("Remote Control paused", "Control remoto en pausa", "التحكم عن بُعد متوقف مؤقتاً", "远程控制已暂停", "遠端控制已暫停", "Удалённый доступ приостановлен", "Controle remoto pausado"));
             statusDetail.setText(tr(
                     "Turn on Remote Control below to accept connections",
                     "Activa Control remoto abajo para aceptar conexiones",
                     "فعّل التحكم عن بُعد أدناه لقبول الاتصالات",
                     "在下方开启远程控制以接受连接",
                     "在下方開啟遠端控制以接受連線",
-                    "Включите удалённый доступ ниже для приёма подключений"));
+                    "Включите удалённый доступ ниже для приёма подключений",
+                    "Ative o Controle remoto abaixo para aceitar conexões"));
         } else if (snap.webRtcActive) {
             retryBtn.setVisibility(View.GONE);
             setDotColor(0xFF22C55E);
@@ -845,36 +854,40 @@ public final class HostDashboardView extends ScrollView {
                     "العميل متصل (WebRTC)",
                     "客户端已连接 (WebRTC)",
                     "用戶端已連線 (WebRTC)",
-                    "Клиент подключён (WebRTC)"));
+                    "Клиент подключён (WebRTC)",
+                    "Cliente conectado (WebRTC)"));
             statusDetail.setText(tr(
                     "Authenticated session active on " + snap.hostname,
                     "Sesión autenticada activa en " + snap.hostname,
                     "جلسة موثقة نشطة على " + snap.hostname,
                     "加密会话已在 " + snap.hostname + " 激活",
                     "加密工作階段已在 " + snap.hostname + " 啟用",
-                    "Активная сессия на " + snap.hostname));
+                    "Активная сессия на " + snap.hostname,
+                    "Sessão autenticada ativa em " + snap.hostname));
         } else if (snap.tunnelConnected || snap.remoteEnabledRpc) {
             retryBtn.setVisibility(View.GONE);
             setDotColor(0xFF22C55E);
-            statusTitle.setText(tr("Ready for connections", "Conectado y disponible", "جاهز للاتصال", "已就绪并可连接", "已就緒並可連線", "Готов к подключению"));
+            statusTitle.setText(tr("Ready for connections", "Conectado y disponible", "جاهز للاتصال", "已就绪并可连接", "已就緒並可連線", "Готов к подключению", "Pronto para conexões"));
             statusDetail.setText(tr(
                     "Visible in Google Antigravity as " + snap.hostname,
                     "Visible en Google Antigravity como " + snap.hostname,
                     "مرئي في Google Antigravity باسم " + snap.hostname,
                     "已在 Google Antigravity 中显示为 " + snap.hostname,
                     "已在 Google Antigravity 中顯示為 " + snap.hostname,
-                    "Доступен в Google Antigravity как " + snap.hostname));
+                    "Доступен в Google Antigravity как " + snap.hostname,
+                    "Visível no Google Antigravity como " + snap.hostname));
         } else {
             retryBtn.setVisibility(View.GONE);
             setDotColor(0xFFF59E0B);
-            statusTitle.setText(tr("Connecting tunnel…", "Conectando a Remote Control…", "جارٍ الاتصال…", "正在连接远程通道…", "正在連線遠端通道…", "Подключение канала…"));
+            statusTitle.setText(tr("Connecting tunnel…", "Conectando a Remote Control…", "جارٍ الاتصال…", "正在连接远程通道…", "正在連線遠端通道…", "Подключение канала…", "Conectando túnel…"));
             statusDetail.setText(tr(
                     "Establishing encrypted channel with Google Antigravity",
                     "Estableciendo canal cifrado con Google Antigravity",
                     "جارٍ إنشاء قناة مشفرة",
                     "正在建立加密连接",
                     "正在建立加密連線",
-                    "Установка защищённого соединения"));
+                    "Установка защищённого соединения",
+                    "Estabelecendo canal criptografado com o Google Antigravity"));
         }
 
         if (snap.signedIn) {
@@ -886,7 +899,7 @@ public final class HostDashboardView extends ScrollView {
                         : (snap.accountEmail + " · " + snap.accountPlan);
                 accountValue.setText(label);
             } else {
-                accountValue.setText(tr("Signed in", "Sesión iniciada", "تم تسجيل الدخول", "已登录", "已登入", "Вход выполнен"));
+                accountValue.setText(tr("Signed in", "Sesión iniciada", "تم تسجيل الدخول", "已登录", "已登入", "Вход выполнен", "Conectado"));
             }
             pairingCodeBtn.setVisibility(snap.remoteEnabledSetting && snap.hostPairingEnabled
                     ? View.VISIBLE : View.GONE);
@@ -894,8 +907,8 @@ public final class HostDashboardView extends ScrollView {
             signInBtn.setVisibility(View.VISIBLE);
             signInBtn.setEnabled(!loginInProgress && snap.coreReady);
             accountValue.setText(loginInProgress
-                    ? tr("Completing sign-in in browser…", "Completando acceso en el navegador…", "جارٍ إكمال الدخول…", "正在浏览器中完成登录…", "正在瀏覽器中完成登入…", "Завершение входа в браузере…")
-                    : tr("Not signed in", "Sin sesión iniciada", "غير مسجل الدخول", "未登录", "未登入", "Вход не выполнен"));
+                    ? tr("Completing sign-in in browser…", "Completando acceso en el navegador…", "جارٍ إكمال الدخول…", "正在浏览器中完成登录…", "正在瀏覽器中完成登入…", "Завершение входа в браузере…", "Concluindo login no navegador…")
+                    : tr("Not signed in", "Sin sesión iniciada", "غير مسجل الدخول", "未登录", "未登入", "Вход не выполнен", "Não conectado"));
             pairingCodeBtn.setVisibility(View.GONE);
         }
     }
@@ -926,10 +939,10 @@ public final class HostDashboardView extends ScrollView {
         pad.addView(input);
 
         new AlertDialog.Builder(activity)
-                .setTitle(tr("Device Name", "Nombre del equipo", "اسم الجهاز", "设备名称", "裝置名稱", "Имя устройства"))
+                .setTitle(tr("Device Name", "Nombre del equipo", "اسم الجهاز", "设备名称", "裝置名稱", "Имя устройства", "Nome do dispositivo"))
                 .setView(pad)
-                .setNegativeButton(tr("Cancel", "Cancelar", "إلغاء", "取消", "取消", "Отмена"), null)
-                .setPositiveButton(tr("Save", "Guardar", "حفظ", "保存", "儲存", "Сохранить"), (d, w) -> {
+                .setNegativeButton(tr("Cancel", "Cancelar", "إلغاء", "取消", "取消", "Отмена", "Cancelar"), null)
+                .setPositiveButton(tr("Save", "Guardar", "حفظ", "保存", "儲存", "Сохранить", "Salvar"), (d, w) -> {
                     String updated = HostModePrefs.setRemoteControlHostname(
                             activity, input.getText().toString());
                     hostNameValue.setText(updated);
@@ -942,7 +955,7 @@ public final class HostDashboardView extends ScrollView {
     private void showPairingDialog() {
         if (pollExecutor.isShutdown()) return;
         Toast.makeText(activity,
-                tr("Generating pairing code…", "Generando código…", "جارٍ إنشاء الرمز…", "正在生成配对码…", "正在產生配對碼…", "Генерация кода…"),
+                tr("Generating pairing code…", "Generando código…", "جارٍ إنشاء الرمز…", "正在生成配对码…", "正在產生配對碼…", "Генерация кода…", "Gerando código de pareamento…"),
                 Toast.LENGTH_SHORT).show();
         pollExecutor.execute(() -> {
             final HostRpcClient.PairingSnapshot pair = HostRpcClient.mintPairingSecret();
@@ -958,24 +971,25 @@ public final class HostDashboardView extends ScrollView {
                             "لا يلزم رمز إقران لحسابك. سجّل الدخول بنفس حساب Google في التطبيق الرسمي.",
                             "当前账号无需手动配对码，在官方应用中登录同一 Google 账号即可自动发现。",
                             "目前帳號無需手動配對碼，在官方應用程式登入同一 Google 帳號即可自動探索。",
-                            "Для вашего аккаунта код не требуется: просто войдите в тот же аккаунт Google в официальном приложении.");
+                            "Для вашего аккаунта код не требуется: просто войдите в тот же аккаунт Google в официальном приложении.",
+                            "Sua conta não precisa de código de pareamento. Basta entrar com a mesma conta Google no app oficial do Google Antigravity.");
                 } else {
-                    msg = tr("Pairing code: ", "Código de vinculación: ", "رمز الإقران: ", "配对码：", "配對碼：", "Код привязки: ")
+                    msg = tr("Pairing code: ", "Código de vinculación: ", "رمز الإقران: ", "配对码：", "配對碼：", "Код привязки: ", "Código de pareamento: ")
                             + pair.pairingCode;
                 }
 
                 AlertDialog.Builder b = new AlertDialog.Builder(activity)
-                        .setTitle(tr("Host Pairing", "Vinculación de Host", "إقران المضيف", "主机配对", "主機配對", "Привязка хоста"))
+                        .setTitle(tr("Host Pairing", "Vinculación de Host", "إقران المضيف", "主机配对", "主機配對", "Привязка хоста", "Pareamento do Host"))
                         .setMessage(msg)
-                        .setPositiveButton(tr("Close", "Cerrar", "إغلاق", "关闭", "關閉", "Закрыть"), null);
+                        .setPositiveButton(tr("Close", "Cerrar", "إغلاق", "关闭", "關閉", "Закрыть", "Fechar"), null);
 
                 if (pair.ok && pair.pairingRequired && !pair.pairingCode.isEmpty()) {
-                    b.setNeutralButton(tr("Copy code", "Copiar código", "نسخ الرمز", "复制配对码", "複製配對碼", "Копировать код"), (d, w) -> {
+                    b.setNeutralButton(tr("Copy code", "Copiar código", "نسخ الرمز", "复制配对码", "複製配對碼", "Копировать код", "Copiar código"), (d, w) -> {
                         ClipboardManager cm = (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
                         if (cm != null) {
                             cm.setPrimaryClip(ClipData.newPlainText("Antigravity Pairing Code", pair.pairingCode));
                             Toast.makeText(activity,
-                                    tr("Code copied", "Código copiado", "تم نسخ الرمز", "已复制", "已複製", "Код скопирован"),
+                                    tr("Code copied", "Código copiado", "تم نسخ الرمز", "已复制", "已複製", "Код скопирован", "Código copiado"),
                                     Toast.LENGTH_SHORT).show();
                         }
                     });
@@ -1010,7 +1024,8 @@ public final class HostDashboardView extends ScrollView {
                     "فتح Google Antigravity",
                     "打开 Google Antigravity",
                     "開啟 Google Antigravity",
-                    "Открыть Google Antigravity"));
+                    "Открыть Google Antigravity",
+                    "Abrir Google Antigravity"));
         } else {
             openOfficialBtn.setText(tr(
                     "Get Google Antigravity on Google Play",
@@ -1018,7 +1033,8 @@ public final class HostDashboardView extends ScrollView {
                     "تنزيل Google Antigravity من Google Play",
                     "在 Google Play 获取 Google Antigravity",
                     "在 Google Play 取得 Google Antigravity",
-                    "Установить Google Antigravity из Google Play"));
+                    "Установить Google Antigravity из Google Play",
+                    "Baixar Google Antigravity no Google Play"));
         }
     }
 
@@ -1149,7 +1165,7 @@ public final class HostDashboardView extends ScrollView {
                 TypedValue.COMPLEX_UNIT_DIP, val, activity.getResources().getDisplayMetrics()));
     }
 
-    private String tr(String en, String es, String ar, String zhCn, String zhTw, String ru) {
-        return AppLanguageManager.tr(activity, en, es, ar, zhCn, zhTw, ru);
+    private String tr(String en, String es, String ar, String zhCn, String zhTw, String ru, String ptBr) {
+        return AppLanguageManager.tr(activity, en, es, ar, zhCn, zhTw, ru, ptBr);
     }
 }

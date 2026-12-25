@@ -8,7 +8,7 @@ import java.util.Locale;
 
 /**
  * Persists and resolves the user's UI language preference
- * ("auto", "en", "es", "ru", "ar", "zh-cn", "zh-tw")
+ * ("auto", "en", "es", "pt-br", "ru", "ar", "zh-cn", "zh-tw")
  * across both the Web UI and native Android overlays/notifications.
  */
 public final class AppLanguageManager {
@@ -24,9 +24,12 @@ public final class AppLanguageManager {
             return "auto";
         }
         String m = mode.trim().toLowerCase(Locale.US).replace('_', '-');
-        if ("en".equals(m) || "es".equals(m) || "ru".equals(m) || "ar".equals(m)
+        if ("en".equals(m) || "es".equals(m) || "pt-br".equals(m) || "ru".equals(m) || "ar".equals(m)
                 || "zh-cn".equals(m) || "zh-tw".equals(m) || "auto".equals(m)) {
             return m;
+        }
+        if (m.startsWith("pt")) {
+            return "pt-br";
         }
         if (m.startsWith("ru")) {
             return "ru";
@@ -86,6 +89,9 @@ public final class AppLanguageManager {
                 if (lower.startsWith("es")) {
                     return "es";
                 }
+                if (lower.startsWith("pt")) {
+                    return "pt-br";
+                }
                 if (lower.startsWith("ru")) {
                     return "ru";
                 }
@@ -118,21 +124,29 @@ public final class AppLanguageManager {
     }
 
     public static String tr(Context context, String en, String es, String ar) {
-        return tr(context, en, es, ar, en, en, en);
+        return tr(context, en, es, ar, en, en, en, en);
     }
 
     public static String tr(Context context, String en, String es, String ar, String zhCn, String zhTw) {
-        return tr(context, en, es, ar, zhCn, zhTw, en);
+        return tr(context, en, es, ar, zhCn, zhTw, en, en);
     }
 
     public static String tr(Context context, String en, String es, String ar,
                             String zhCn, String zhTw, String ru) {
+        return tr(context, en, es, ar, zhCn, zhTw, ru, en);
+    }
+
+    public static String tr(Context context, String en, String es, String ar,
+                            String zhCn, String zhTw, String ru, String ptBr) {
         String lang = resolveLanguage(context);
         if ("ar".equals(lang)) {
             return ar;
         }
         if ("es".equals(lang)) {
             return es;
+        }
+        if ("pt-br".equals(lang)) {
+            return ptBr != null ? ptBr : en;
         }
         if ("ru".equals(lang)) {
             return ru != null ? ru : en;

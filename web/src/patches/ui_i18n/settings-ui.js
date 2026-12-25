@@ -17,6 +17,12 @@ var LANG_UI_TEXT = {
     rowDesc: 'Elige el idioma de menús, ajustes y cuadros de diálogo.',
     autoLabel: 'Automático (Sistema)'
   },
+  'pt-br': {
+    sectionTitle: 'Idioma',
+    rowTitle: 'Idioma do aplicativo',
+    rowDesc: 'Escolha o idioma de exibição para menus, configurações e caixas de diálogo.',
+    autoLabel: 'Automático (Sistema)'
+  },
   ru: {
     sectionTitle: 'Язык',
     rowTitle: 'Язык приложения',
@@ -155,6 +161,7 @@ function renderSettingsLanguageSection() {
       { value: 'auto', id: 'agy-settings-lang-opt-auto', text: copy.autoLabel },
       { value: 'en', id: 'agy-settings-lang-opt-en', text: 'English' },
       { value: 'es', id: 'agy-settings-lang-opt-es', text: 'Español' },
+      { value: 'pt-br', id: 'agy-settings-lang-opt-pt-br', text: 'Português (Brasil)' },
       { value: 'ru', id: 'agy-settings-lang-opt-ru', text: 'Русский' },
       { value: 'ar', id: 'agy-settings-lang-opt-ar', text: 'العربية' },
       { value: 'zh-cn', id: 'agy-settings-lang-opt-zh-cn', text: '简体中文' },

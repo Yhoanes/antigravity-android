@@ -1,6 +1,6 @@
 /**
  * patches/ui_i18n/patterns.js - comprehensive dynamic template patterns
- * (ES, RU, AR, ZH-CN, ZH-TW) covering interpolated strings (${...}), dynamic
+ * (ES, PT-BR, RU, AR, ZH-CN, ZH-TW) covering interpolated strings (${...}), dynamic
  * server quota refresh timers, and model thinking effort suffixes.
  */
 
@@ -21,6 +21,11 @@ function translateEffortWord(lvl, lang) {
     if (k === 'high') return 'Alto';
     if (k === 'medium') return 'Medio';
     if (k === 'low') return 'Bajo';
+  } else if (lang === 'pt-br') {
+    if (k === 'extra high') return 'Muito alto';
+    if (k === 'high') return 'Alto';
+    if (k === 'medium') return 'Médio';
+    if (k === 'low') return 'Baixo';
   } else if (lang === 'ru') {
     if (k === 'extra high') return 'Макс.';
     if (k === 'high') return 'Высокий';
@@ -48,6 +53,12 @@ function translateQuotaPeriod(period, lang) {
     if (p === 'weekly') return 'semanal';
     if (p === 'daily') return 'diario';
     if (p === 'monthly') return 'mensual';
+    if (p === 'hourly') return 'por hora';
+    if (hMatch) return 'de ' + hMatch[1] + ' horas';
+  } else if (lang === 'pt-br') {
+    if (p === 'weekly') return 'semanal';
+    if (p === 'daily') return 'diário';
+    if (p === 'monthly') return 'mensal';
     if (p === 'hourly') return 'por hora';
     if (hMatch) return 'de ' + hMatch[1] + ' horas';
   } else if (lang === 'ru') {
@@ -89,6 +100,15 @@ function translateQuotaDuration(dur, lang) {
       .replace(/(\d+)\s+minutes?/gi, function(_, n) { return n + (n === '1' ? ' minuto' : ' minutos'); })
       .replace(/(\d+)\s+seconds?/gi, function(_, n) { return n + (n === '1' ? ' segundo' : ' segundos'); })
       .replace(/\s+and\s+/gi, ' y ');
+  }
+  if (lang === 'pt-br') {
+    if (/^less than a minute$/i.test(s)) return 'menos de um minuto';
+    return s
+      .replace(/(\d+)\s+days?/gi, function(_, n) { return n + (n === '1' ? ' dia' : ' dias'); })
+      .replace(/(\d+)\s+hours?/gi, function(_, n) { return n + (n === '1' ? ' hora' : ' horas'); })
+      .replace(/(\d+)\s+minutes?/gi, function(_, n) { return n + (n === '1' ? ' minuto' : ' minutos'); })
+      .replace(/(\d+)\s+seconds?/gi, function(_, n) { return n + (n === '1' ? ' segundo' : ' segundos'); })
+      .replace(/\s+and\s+/gi, ' e ');
   }
   if (lang === 'ru') {
     if (/^less than a minute$/i.test(s)) return 'менее минуты';
@@ -955,4 +975,169 @@ var PATTERNS_RU = [
   [/^Failed to load (.+)$/, 'Не удалось загрузить $1'],
   [/^You have (\d+) conversations in progress\. Updating will interrupt them, and they will automatically resume once the update completes\.$/, 'У вас есть активные диалоги ($1). Обновление приостановит их и автоматически возобновит после завершения.'],
   [/^You have (\d+) conversations in progress\. Updating will cancel them and you'll need to manually restart them\.$/, 'У вас есть активные диалоги ($1). Обновление отменит их, и потребуется перезапустить их вручную.']
+];
+
+var PATTERNS_PT_BR = [
+  // Quota & Model Effort Suffixes
+  [/^((?:Gemini|Claude|GPT|Orchestrator)[0-9A-Za-z .()+-]*?)\s+(Extra High|High|Medium|Low)(\s*·\s*.+)?$/i, function(_, mdl, lvl, tail) {
+    return mdl + ' ' + translateEffortWord(lvl, 'pt-br') + (tail || '');
+  }],
+  [/^(Extra High|High|Medium|Low)(\s*·\s*.+)$/i, function(_, lvl, tail) {
+    return translateEffortWord(lvl, 'pt-br') + tail;
+  }],
+  [/^Select model, current:\s*(.+)$/i, function(_, cur) {
+    return 'Selecionar modelo, atual: ' + translateStringForLang(cur, 'pt-br');
+  }],
+  [/^(\d+)[ -]Hour Limit Remaining$/i, 'Limite de $1 horas restante'],
+  [/^You have used some of your (.+?) limit, it will (?:fully )?refresh in (.+)\.$/i, function(_, per, dur) {
+    return 'Você usou parte do seu limite ' + translateQuotaPeriod(per, 'pt-br') + '; ele será renovado completamente em ' + translateQuotaDuration(dur, 'pt-br') + '.';
+  }],
+  [/^You have (?:reached|used all of|exhausted) your (.+?) limit, it will (?:fully )?refresh in (.+)\.$/i, function(_, per, dur) {
+    return 'Você atingiu seu limite ' + translateQuotaPeriod(per, 'pt-br') + '; ele será renovado completamente em ' + translateQuotaDuration(dur, 'pt-br') + '.';
+  }],
+  [/^You haven't used any of your (.+?) limit\.?$/i, function(_, per) {
+    return 'Você ainda não usou nada do seu limite ' + translateQuotaPeriod(per, 'pt-br') + '.';
+  }],
+  [/^(?:Fully )?[Rr]efreshes in (.+?)\.?$/, function(_, dur) {
+    return 'Renova em ' + translateQuotaDuration(dur, 'pt-br');
+  }],
+  [/^[Rr]esets in (.+?)\.?$/, function(_, dur) {
+    return 'Reinicia em ' + translateQuotaDuration(dur, 'pt-br');
+  }],
+
+  // App, OTA & Backup
+  [/^Manage (.+) app settings\.$/, 'Gerencie as configurações do aplicativo $1.'],
+  [/^Update v([0-9A-Za-z._-]+) is ready$/, 'A atualização v$1 está pronta'],
+  [/^Update v([0-9A-Za-z._-]+) ready$/, 'Atualização v$1 pronta'],
+  [/^Update v([0-9A-Za-z._-]+) is downloaded and ready to install\.$/, 'A atualização v$1 foi baixada e está pronta para instalar.'],
+  [/^Downloading update(?: v([0-9A-Za-z._-]+))? in background…$/, function(_, v) {
+    return 'Baixando atualização' + (v ? ' v' + v : '') + ' em segundo plano…';
+  }],
+  [/^Conversations & Artifacts \((.+)\)$/, 'Conversas e artefatos ($1)'],
+  [/^Skills, Rules & Plugins \((.+)\)$/, 'Habilidades, regras e plugins ($1)'],
+  [/^Projects & Settings \((.+)\)$/, 'Projetos e configurações ($1)'],
+  [/^Selected: (.+) uncompressed \((\d+) files\) · compressed into \.zip on save\.$/, 'Selecionado: $1 sem compressão ($2 arquivos) · compactado em .zip ao salvar.'],
+  [/^Exporting backup \((\d+)%\)…$/, 'Exportando backup ($1%)…'],
+  [/^Restoring backup \((\d+)%\)…$/, 'Restaurando backup ($1%)…'],
+
+  // Models, Plans, Credits & Telemetry
+  [/^Your [Pp]lan: (.+)$/, 'Seu plano: $1'],
+  [/^Available AI [Cc]redits: (.+)$/, 'Créditos de IA disponíveis: $1'],
+  [/^When toggled on, (.+) will use your AI credits to fulfill model requests once you're out of model quota\. (.+) will always use your model quota first before using AI credits\.$/, 'Quando ativado, $1 usará seus créditos de IA para atender às solicitações quando sua cota de modelos acabar. $2 sempre usará sua cota de modelos primeiro antes de consumir créditos de IA.'],
+  [/^When toggled on, (.+) collects usage data to help Google enhance performance and features\.$/, 'Quando ativado, $1 coleta dados de uso para ajudar o Google a melhorar o desempenho e os recursos.'],
+  [/^Receive product updates, tips, and promotions from Google (.+) via email\.$/, 'Receba novidades, dicas e promoções do Google $1 por e-mail.'],
+  [/^Compare responses from (\d+) models side-by-side to find the best result\.$/, 'Compare respostas de $1 modelos lado a lado para encontrar o melhor resultado.'],
+  [/^(.+): ([0-9.,]+) tokens$/, '$1: $2 tokens'],
+  [/^Cost summary: (.+)$/, 'Resumo de custos: $1'],
+
+  // Greetings, Onboarding & Version
+  [/^Welcome to (.+)!$/, 'Boas-vindas ao $1!'],
+  [/^Welcome to (.+)$/, 'Boas-vindas ao $1'],
+  [/^Welcome back, (.+)\. Where should we pick up\?$/, 'Que bom ter você de volta, $1. De onde vamos continuar?'],
+  [/^Good to see you, (.+)\. What's next\?$/, 'Bom ver você, $1. Qual é o próximo passo?'],
+  [/^Hey (.+), what should we build today\?$/, 'Olá, $1! O que vamos criar hoje?'],
+  [/^Help us improve (.+)\.$/, 'Ajude-nos a melhorar o $1.'],
+  [/^Version ([0-9A-Za-z._+-]+)$/, 'Versão $1'],
+  [/^Sorry, this account is ineligible to use (.+)$/, 'Desculpe, esta conta não está qualificada para usar o $1'],
+  [/^Further action is required to use (.+)$/, 'É necessária uma ação adicional para usar o $1'],
+
+  // Agent Steps, Thinking, Turns & Execution
+  [/^Thinking for (\d+)s$/, 'Pensando há $1 s'],
+  [/^Thought for (\d+)s$/, 'Pensou por $1 s'],
+  [/^Worked for (.+)$/, 'Trabalhou por $1'],
+  [/^Running for (.+)$/, 'Em execução há $1'],
+  [/^Waiting for command completion \(up to (\d+) seconds\)$/, 'Aguardando conclusão do comando (até $1 segundos)'],
+  [/^Wants to run: (.+)$/, 'Quer executar: $1'],
+  [/^Step (\d+) of (\d+)$/, 'Etapa $1 de $2'],
+  [/^Turn (\d+) of (\d+)$/, 'Turno $1 de $2'],
+  [/^Turn (\d+)$/, 'Turno $1'],
+  [/^Question (\d+) of (\d+)$/, 'Pergunta $1 de $2'],
+  [/^Plan, (\d+) of (\d+) steps done$/, 'Plano: $1 de $2 etapas concluídas'],
+  [/^Show (\d+) earlier steps$/, 'Mostrar $1 etapas anteriores'],
+  [/^Show (\d+) more subagents?$/, 'Mostrar mais $1 subagentes'],
+  [/^Showing latest (\d+) browser steps$/, 'Mostrando as últimas $1 etapas do navegador'],
+  [/^Showing first (\d+) references$/, 'Mostrando as primeiras $1 referências'],
+  [/^Cancel Questionnaire and Stop the Agent \((.+)\)$/, 'Cancelar questionário e parar o agente ($1)'],
+  [/^Open Subagent: (.+)$/, 'Abrir subagente: $1'],
+  [/^Side Question: (.+)$/, 'Pergunta rápida: $1'],
+  [/^Fix with Agent: (.+)$/, 'Corrigir com o agente: $1'],
+  [/^Unnamed Agent (\d+)$/, 'Agente sem nome $1'],
+  [/^Unnamed skill (\d+)$/, 'Habilidade sem nome $1'],
+  [/^Automation (\d+)$/, 'Automação $1'],
+  [/^Rule (\d+)$/, 'Regra $1'],
+  [/^Source (\d+)$/, 'Fonte $1'],
+  [/^Image (\d+)$/, 'Imagem $1'],
+  [/^UI Plugin (\d+)$/, 'Plugin de interface $1'],
+
+  // Permissions, Settings & Workspaces
+  [/^System default \((.+)\)$/, 'Padrão do sistema ($1)'],
+  [/^(.+) \(Remote\)$/, '$1 (Remoto)'],
+  [/^(Workspace|Worktree) Name$/, 'Nome do espaço de trabalho'],
+  [/^Environment: (.+)$/, 'Ambiente: $1'],
+  [/^Switch environment \((.+)\)$/, 'Trocar ambiente ($1)'],
+  [/^Where the agent runs, current: (.+)$/, 'Onde o agente é executado, atual: $1'],
+  [/^Agent permissions preset selector, current: (.+)$/, 'Seletor de predefinição de permissões do agente, atual: $1'],
+  [/^Agent permissions preset: (.+)$/, 'Predefinição de permissões do agente: $1'],
+  [/^Inherits your Global Permissions when working (.+)\.$/, 'Herda suas permissões globais ao trabalhar $1.'],
+  [/^Review permissions for (.+)$/, 'Revisar permissões de $1'],
+  [/^Hidden by policy \((.+)\)\.$/, 'Oculto por política ($1).'],
+  [/^Blocked: (.+)$/, 'Bloqueado: $1'],
+  [/^(\d+) Files? With Changes$/, '$1 arquivos com alterações'],
+  [/^\+(\d+) more \(Show all\)$/, '+$1 mais (Mostrar tudo)'],
+  [/^See (\d+) more(.*)$/, 'Ver mais $1$2'],
+  [/^See all \((.+)\)$/, 'Ver tudo ($1)'],
+  [/^Send all \((\d+)\)$/, 'Enviar tudo ($1)'],
+  [/^Stop (\d+) selected$/, 'Parar $1 selecionados'],
+  [/^Sort and filter conversations \((\d+) active\)$/, 'Ordenar e filtrar conversas ($1 ativas)'],
+  [/^(.+) Queues after the turn$/, '$1 Coloca na fila após o turno'],
+  [/^(.+) Sends immediately$/, '$1 Envia imediatamente'],
+  [/^Select (.+) Theme$/, 'Selecionar tema $1'],
+  [/^Choose (.+)'s Voice$/, 'Escolher a voz de $1'],
+  [/^Playback speed ([0-9.]+)x$/, 'Velocidade de reprodução $1x'],
+  [/^Zoom (\d+)%, reset to fit$/, 'Zoom $1%, redefinir ajuste'],
+  [/^Downloads, (\d+)% complete$/, 'Downloads, $1% concluído'],
+
+  // Plugins, Marketplace, Accounts & Actions
+  [/^Build with (.+) Plugins$/, 'Crie com plugins do $1'],
+  [/^Plugins in (.+)$/, 'Plugins em $1'],
+  [/^Adding plugins from (.+)$/, 'Adicionando plugins de $1'],
+  [/^Search for "(.+)" in the Marketplace$/, 'Pesquisar "$1" no Marketplace'],
+  [/^Search Google for "(.+)"$/, 'Pesquisar "$1" no Google'],
+  [/^See more in (.+)$/, 'Ver mais em $1'],
+  [/^See less in (.+)$/, 'Ver menos em $1'],
+  [/^Open the (.+) plugin$/, 'Abrir o plugin $1'],
+  [/^Open (.+) skill$/, 'Abrir habilidade $1'],
+  [/^Review (.+) before installing$/, 'Revisar $1 antes de instalar'],
+  [/^Account this MCP server uses: (.+)$/, 'Conta usada por este servidor MCP: $1'],
+  [/^The (.+) MCP server requires configuration parameters before it can be started\.$/, 'O servidor MCP $1 requer parâmetros de configuração antes de poder ser iniciado.'],
+  [/^Sign in from the (.+) panel\.$/, 'Faça login pelo painel $1.'],
+  [/^Sign in to use (.+)!$/, 'Faça login para usar o $1!'],
+  [/^Sign in to (.+) remotely$/, 'Fazer login no $1 remotamente'],
+  [/^Sign in to (.+)$/, 'Fazer login no $1'],
+  [/^Connected to (.+)$/, 'Conectado a $1'],
+  [/^Couldn't connect to (.+)$/, 'Não foi possível conectar a $1'],
+  [/^Configure (.+), values missing$/, 'Configurar $1 (valores ausentes)'],
+  [/^Configure ([^.,]{1,48})$/, 'Configurar $1'],
+  [/^Reconnect (.+)$/, 'Reconectar $1'],
+  [/^Disconnect (.+)$/, 'Desconectar $1'],
+  [/^Connect (.+)$/, 'Conectar $1'],
+  [/^Install (.+)$/, 'Instalar $1'],
+  [/^Enable (.+)$/, 'Ativar $1'],
+  [/^Loading (.+)\.\.\.$/, 'Carregando $1...'],
+  [/^Details for (.+)$/, 'Detalhes de $1'],
+  [/^More actions for (.+)$/, 'Mais ações para $1'],
+  [/^More options for (.+)$/, 'Mais opções para $1'],
+  [/^Reset (.+) to default$/, 'Redefinir $1 para o padrão'],
+  [/^Created automation "(.+)"\.$/, 'Automação "$1" criada.'],
+  [/^Deleted "(.+)"\.$/, '"$1" excluído.'],
+  [/^Enabled "(.+)"\.$/, '"$1" ativado.'],
+  [/^Started "(.+)"\.$/, '"$1" iniciado.'],
+  [/^Restarted "(.+)"\.$/, '"$1" reiniciado.'],
+  [/^Failed to start "(.+)"\.$/, 'Falha ao iniciar "$1".'],
+  [/^Failed to save "(.+)"$/, 'Falha ao salvar "$1"'],
+  [/^Failed to delete "(.+)"$/, 'Falha ao excluir "$1"'],
+  [/^Failed to update "(.+)"$/, 'Falha ao atualizar "$1"'],
+  [/^Failed to load (.+)$/, 'Falha ao carregar $1'],
+  [/^You have (\d+) conversations in progress\. Updating will interrupt them, and they will automatically resume once the update completes\.$/, 'Você tem $1 conversas em andamento. A atualização irá interrompê-las e elas serão retomadas automaticamente quando a atualização terminar.'],
+  [/^You have (\d+) conversations in progress\. Updating will cancel them and you'll need to manually restart them\.$/, 'Você tem $1 conversas em andamento. A atualização irá cancelá-las e você precisará reiniciá-las manualmente.']
 ];
