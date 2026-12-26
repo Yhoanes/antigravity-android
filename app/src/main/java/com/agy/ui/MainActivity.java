@@ -269,7 +269,7 @@ public class MainActivity extends Activity
             if (isFinishing() || isDestroyed()) {
                 return;
             }
-            HostModePrefs.setCompanionHostMode(this, false, true);
+            HostModePrefs.setCompanionHostMode(this, false, false);
             if (hostDashboardView != null) {
                 hostDashboardView.destroy();
                 rootLayout.removeView(hostDashboardView);

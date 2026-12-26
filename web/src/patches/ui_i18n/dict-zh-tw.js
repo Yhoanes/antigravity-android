@@ -3274,4 +3274,8 @@ var DICT_ZH_TW = {
   "Close the WebView UI to free RAM and run only the local engine for the official Google Antigravity Android app.": "關閉 WebView 介面以釋放記憶體，僅執行本機引擎供 Google Antigravity 官方 Android 應用程式連線。",
   "Host Device Name": "主機裝置名稱",
   "Device label shown in the official Google Antigravity app when connecting.": "連線時在 Google Antigravity 官方應用程式中顯示的裝置名稱。",
+  "Lightweight Host Mode (Unload WebView UI)": "輕量主機模式（卸載 WebView 介面）",
+  "Close the WebView UI to free RAM while keeping the local engine running in the background for remote connections.": "關閉 WebView 介面以釋放記憶體，同時在背景保持本地引擎運作以供遠端連線。",
+  "Hide Terminal Extra Keys": "隱藏終端機擴充按鍵",
+  "Hide the Termux-style quick keys toolbar inside the terminal.": "隱藏終端機內的 Termux 風格快捷按鍵列。"
 };

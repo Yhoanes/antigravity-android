@@ -241,6 +241,7 @@ public final class EngineBridge {
                     catalogId != null && !catalogId.isEmpty() ? catalogId : ("antigravity-plugins-official/plugin/" + safeName),
                     marketplace != null && !marketplace.isEmpty() ? marketplace : "antigravity-plugins-official",
                     version != null && !version.isEmpty() ? version : "1.0.0");
+            pruneDanglingBinSymlinks(runtime.getAppDataDir());
             org.json.JSONObject ok = new org.json.JSONObject();
             ok.put("success", true);
             ok.put("installDir", safeName);
@@ -281,6 +282,7 @@ public final class EngineBridge {
                 return "{\"success\":false}";
             }
             postProcessPluginDir(targetDir, false);
+            pruneDanglingBinSymlinks(runtime.getAppDataDir());
             return "{\"success\":true}";
         } catch (Exception e) {
             return "{\"success\":false}";
@@ -525,10 +527,38 @@ public final class EngineBridge {
                 new File(runtimeBin, "agy-video-mcp").delete();
             }
             updateConfigJsonOnUninstall(configDir, safeName);
+            pruneDanglingBinSymlinks(runtime.getAppDataDir());
             return true;
         } catch (Exception e) {
             return false;
         }
+    }
+
+    /**
+     * Removes dangling symlinks under {@code appDataDir/bin} left behind when
+     * plugins are upgraded or replaced (Issue #42).
+     */
+    public static int pruneDanglingBinSymlinks(File appDataDir) {
+        if (appDataDir == null) {
+            return 0;
+        }
+        File binDir = new File(appDataDir, "bin");
+        if (!binDir.isDirectory()) {
+            return 0;
+        }
+        File[] children = binDir.listFiles();
+        if (children == null) {
+            return 0;
+        }
+        int removed = 0;
+        for (File f : children) {
+            if (f != null && isSymlink(f) && !f.exists()) {
+                if (f.delete()) {
+                    removed++;
+                }
+            }
+        }
+        return removed;
     }
 
     private static void deleteRecursiveSafe(File pluginsDir, File target) throws IOException {

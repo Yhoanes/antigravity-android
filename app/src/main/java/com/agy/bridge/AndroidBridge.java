@@ -399,7 +399,11 @@ public final class AndroidBridge {
     @JavascriptInterface
     public boolean setAppLanguageAuth(String authToken, String mode) {
         if (!isAuthorized(authToken)) return false;
-        return com.agy.i18n.AppLanguageManager.setMode(appContext, mode);
+        boolean ok = com.agy.i18n.AppLanguageManager.setMode(appContext, mode);
+        if (ok) {
+            com.agy.core.CoreServerService.refreshNotification();
+        }
+        return ok;
     }
 
     @JavascriptInterface

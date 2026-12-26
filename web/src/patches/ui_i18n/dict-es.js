@@ -3274,4 +3274,8 @@ var DICT_ES = {
   "Close the WebView UI to free RAM and run only the local engine for the official Google Antigravity Android app.": "Cierra la interfaz WebView para liberar RAM y deja solo el motor local para la app oficial de Google Antigravity en Android.",
   "Host Device Name": "Nombre del equipo Host",
   "Device label shown in the official Google Antigravity app when connecting.": "Etiqueta que aparece en la app oficial de Google Antigravity al conectarte.",
+  "Lightweight Host Mode (Unload WebView UI)": "Modo Host ligero (cerrar interfaz WebView)",
+  "Close the WebView UI to free RAM while keeping the local engine running in the background for remote connections.": "Cierra la interfaz WebView para liberar RAM y mantiene el motor local activo en segundo plano para conexiones remotas.",
+  "Hide Terminal Extra Keys": "Ocultar teclas extra de la terminal",
+  "Hide the Termux-style quick keys toolbar inside the terminal.": "Oculta la barra de teclas rápidas estilo Termux dentro de la terminal."
 };

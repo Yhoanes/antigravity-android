@@ -46,7 +46,7 @@ function setCssIfChanged(el, css) {
 function isOwnedUpdaterNode(node) {
   var cur = node;
   while (cur && cur !== document.body && cur !== document.documentElement) {
-    if (cur.nodeType === 1 && (cur.id === 'agy-mobile-update-pill' || cur.id === 'agy-settings-language-section' || cur.id === 'agy-settings-updates-section' || cur.id === 'agy-settings-backup-section' || cur.id === 'agy-settings-toolbar-section' || cur.id === 'agy-settings-power-section' || cur.id === 'agy-settings-host-section' || cur.id === 'agy-application-settings-anchor')) {
+    if (cur.nodeType === 1 && (cur.id === 'agy-mobile-update-pill' || cur.id === 'agy-settings-updates-section' || cur.id === 'agy-settings-backup-section' || cur.id === 'agy-settings-toolbar-section' || cur.id === 'agy-settings-power-section' || cur.id === 'agy-remote-host-mode-anchor' || cur.id === 'agy-remote-host-mode-row' || cur.id === 'agy-application-settings-anchor')) {
       return true;
     }
     cur = cur.parentNode;
@@ -61,7 +61,7 @@ function getInstalledAppVersion() {
       if (v) return String(v);
     }
   } catch (e) {}
-  return (CONFIG && CONFIG.appVersion) || VERSION || '2.43.3';
+  return (CONFIG && CONFIG.appVersion) || VERSION || '2.43.4';
 }
 
 function readNativeUpdaterState() {
@@ -284,15 +284,10 @@ function renderSettingsUpdatesSection() {
     sec.appendChild(hdrWrap);
     sec.appendChild(card);
 
-    var langSec0 = document.getElementById('agy-settings-language-section');
-    var afterLang0 = (langSec0 && langSec0.parentElement === container) ? langSec0.nextSibling : container.firstChild;
-    container.insertBefore(sec, afterLang0);
+    container.insertBefore(sec, container.firstChild);
   } else {
-    var langSec1 = document.getElementById('agy-settings-language-section');
-    var validLang = (langSec1 && langSec1.parentElement === container) ? langSec1 : null;
-    var desiredPos = validLang ? validLang.nextSibling : container.firstChild;
-    if (sec.parentElement !== container || (validLang && sec.previousSibling !== validLang)) {
-      container.insertBefore(sec, desiredPos);
+    if (sec.parentElement !== container || container.firstChild !== sec) {
+      container.insertBefore(sec, container.firstChild);
     }
   }
 

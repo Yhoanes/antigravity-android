@@ -1,11 +1,11 @@
-Antigravity for Android (v2.43.3)
+Antigravity for Android (v2.43.4)
 Copyright (c) 2026 Yhoanes (https://github.com/Yhoanes/antigravity-android)
 
 ========================================================================
 ATTRIBUTION & DERIVATIVE WORK NOTICE (Apache License 2.0, Section 4)
 ========================================================================
 
-This product and derivative distribution ("Antigravity for Android v2.29.0 - v2.43.3")
+This product and derivative distribution ("Antigravity for Android v2.29.0 - v2.43.4")
 was engineered, expanded, and maintained by Yhoanes:
   https://github.com/Yhoanes/antigravity-android
 
@@ -21,7 +21,7 @@ Proprietary / Non-Commercial Modifications by Yhoanes (2026):
     HostRpcClient, glibc syscall() seccomp interposition in liblse_compat.so,
     pion/transport/v5/stdnet UpdateInterfaces WebRTC patch, and per-device
     installation_uuid & secret-exclusion hardening).
-  - Core Engine & Workbench v2.43.3 integration, ConnectRPC HTTP/2 & WebSocket
+  - Core Engine & Workbench v2.43.4 integration, ConnectRPC HTTP/2 & WebSocket
     background stream resume recovery (agy:host-resume), binary patch signatures
     with dynamic pclntab BL resolution, and touch reasoning submenu patches.
   - Loopback USB OTG Bridge Server (UsbOtgBridgeServer, 127.0.0.1:45159) for

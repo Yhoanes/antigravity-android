@@ -156,7 +156,22 @@ public final class ShellBridgeInstaller {
                 bos.write(buf, 0, n);
             }
             byte[] raw = bos.toByteArray();
-            if (raw.length > 0 && (!dst.isFile() || dst.length() != raw.length)) {
+            boolean sameBytes = false;
+            if (raw.length > 0 && dst.isFile() && dst.length() == raw.length) {
+                try (InputStream existingIn = new FileInputStream(dst)) {
+                    byte[] existing = new byte[raw.length];
+                    int off = 0;
+                    while (off < existing.length) {
+                        int r = existingIn.read(existing, off, existing.length - off);
+                        if (r <= 0) break;
+                        off += r;
+                    }
+                    sameBytes = (off == raw.length) && java.util.Arrays.equals(existing, raw);
+                } catch (Throwable ignored) {
+                    sameBytes = false;
+                }
+            }
+            if (raw.length > 0 && !sameBytes) {
                 File tmp = new File(libDir, "libagy-go-dns.so.tmp");
                 try (OutputStream out = new FileOutputStream(tmp)) {
                     out.write(raw);

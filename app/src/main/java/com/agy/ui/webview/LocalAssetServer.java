@@ -44,8 +44,17 @@ public final class LocalAssetServer {
             return null;
         }
         String relPath = path.startsWith("/") ? path.substring(1) : path;
+        int i18nIdx = relPath.indexOf("/i18n/");
+        if (i18nIdx >= 0 && relPath.endsWith(".json")) {
+            relPath = relPath.substring(i18nIdx + 1);
+        }
         File webDir = new File(context.getFilesDir(), "web");
         File target = new File(webDir, relPath);
+        if ("i18n/ar.json".equals(relPath) && !target.isFile()) {
+            // Arabic is not shipped by upstream; serve en.json as HTTP 200 base
+            // so dict-ar.js translates all 7,577 strings without APK bloat.
+            target = new File(webDir, "i18n/en.json");
+        }
         try {
             String canonicalWeb = webDir.getCanonicalPath();
             String canonicalTarget = target.getCanonicalPath();

@@ -89,6 +89,7 @@ public final class CoreInstaller {
         OnboardingSeeder.seed(ctx, rm.getAppDataDir(), rm.getProjectsDir());
         com.agy.bridge.EngineBridge.normalizeExistingPlugins(
                 rm.getGeminiDir(), ctx.getFilesDir().getAbsolutePath());
+        com.agy.bridge.EngineBridge.pruneDanglingBinSymlinks(rm.getAppDataDir());
         // Always ensure fallback shells and open-url shims are installed
         // in runtime/bin immediately regardless of whether the bionic prefix is extracted.
         ShellBridgeInstaller.installFallbackBridges(rm.getBinDir(), ctx);

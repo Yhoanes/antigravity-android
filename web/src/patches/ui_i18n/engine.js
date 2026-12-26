@@ -30,7 +30,7 @@ var SKIP_TAGS = {
   TEXTAREA: 1
 };
 
-var lowerDictCache = { en: null, es: null, ru: null, ar: null, 'zh-cn': null, 'zh-tw': null };
+var lowerDictCache = { en: null, es: null, 'pt-br': null, ru: null, ar: null, 'zh-cn': null, 'zh-tw': null };
 var isMutatingDom = false;
 var i18nObserver = null;
 var pendingRoots = [];
@@ -39,6 +39,7 @@ var flushScheduled = false;
 function getActiveDict(lang) {
   if (lang === 'en') return (typeof DICT_EN !== 'undefined') ? DICT_EN : null;
   if (lang === 'es') return (typeof DICT_ES !== 'undefined') ? DICT_ES : null;
+  if (lang === 'pt-br') return (typeof DICT_PT_BR !== 'undefined') ? DICT_PT_BR : null;
   if (lang === 'ru') return (typeof DICT_RU !== 'undefined') ? DICT_RU : null;
   if (lang === 'ar') return (typeof DICT_AR !== 'undefined') ? DICT_AR : null;
   if (lang === 'zh-cn') return (typeof DICT_ZH_CN !== 'undefined') ? DICT_ZH_CN : null;
@@ -68,6 +69,7 @@ function getLowerDict(lang) {
 
 function getActivePatterns(lang) {
   if (lang === 'es') return (typeof PATTERNS_ES !== 'undefined') ? PATTERNS_ES : null;
+  if (lang === 'pt-br') return (typeof PATTERNS_PT_BR !== 'undefined') ? PATTERNS_PT_BR : null;
   if (lang === 'ru') return (typeof PATTERNS_RU !== 'undefined') ? PATTERNS_RU : null;
   if (lang === 'ar') return (typeof PATTERNS_AR !== 'undefined') ? PATTERNS_AR : null;
   if (lang === 'zh-cn') return (typeof PATTERNS_ZH_CN !== 'undefined') ? PATTERNS_ZH_CN : null;
